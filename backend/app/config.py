@@ -6,6 +6,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./itu_compass.db")
+# Hosts such as Render give postgresql:// or postgres:// addresses. SQLAlchemy 2.1 would then load
+# psycopg 3, but this project installs psycopg2, so the driver is named explicitly.
+for _prefix in ("postgresql://", "postgres://"):
+    if DATABASE_URL.startswith(_prefix):
+        DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len(_prefix):]
 JWT_SECRET = os.getenv("JWT_SECRET", "")
 if not JWT_SECRET:
     # No secret is kept in the repository (NFR-14). Without JWT_SECRET a random key is used for this run only.
