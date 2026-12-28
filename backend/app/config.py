@@ -1,0 +1,17 @@
+import os
+import secrets
+import warnings
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./itu_compass.db")
+JWT_SECRET = os.getenv("JWT_SECRET", "")
+if not JWT_SECRET:
+    # No secret is kept in the repository (NFR-14). Without JWT_SECRET a random key is used for this run only.
+    JWT_SECRET = secrets.token_urlsafe(48)
+    warnings.warn("JWT_SECRET is not set: using a random key, so tokens become invalid after a restart.")
+JWT_ALGORITHM = "HS256"
+JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@itucompass.dev")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "Admin12345")

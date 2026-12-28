@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+*.db
+.pytest_cache/
+node_modules/
+.next/
+.env.local
+venv/
+.venv/
+.coverage
+htmlcov/
+.DS_Store

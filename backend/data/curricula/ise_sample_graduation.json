@@ -1,0 +1,113 @@
+{
+  "note": "SAMPLE graduation criteria for the ITU Compass demo, defined by the team. Not official.",
+  "department_code": "ISE",
+  "graduation_requirements": [
+    {
+      "requirement_type": "TOTAL_CREDITS",
+      "required_credits": 151,
+      "description": "Total credits to graduate"
+    },
+    {
+      "requirement_type": "ELECTIVE_GROUP",
+      "category": "TECH_ELECTIVE",
+      "required_credits": 15,
+      "description": "Three technical electives"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "MAT 103E"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "PHY 101E"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 101"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "BLG 101E"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ENG 101"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "KIM 101E"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "MAT 104E"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "PHY 102E"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 102"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ENG 102"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "MAT 281E"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 201"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 211"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "MAT 271E"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 221"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 315"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 302"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 222"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 231"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 304"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 333"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 341"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 401"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 402"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+import json
+from sqlalchemy import select, or_
+
+from app.models_docs import SourceDocument, DocumentChunk, DocumentDepartment
+from app.services import ai_config
+from app.services.embeddings import embed, cosine
+
+
+def year_in_range(year, year_from, year_to):
+    if year_from is not None and year < year_from:
+        return False
+    if year_to is not None and year > year_to:
+        return False
+    return True
+
+
+def applicable_documents(db, department_id, entry_year):
+    docs = db.scalars(select(SourceDocument).where(SourceDocument.status.in_(["ACTIVE", "SUPERSEDED"]))).all()
+    result = []
+    for doc in docs:
+        if not year_in_range(entry_year, doc.entry_year_from, doc.entry_year_to):
+            continue
+        if doc.applicability_scope == "DEPARTMENT":
+            dept_ids = {d.department_id for d in doc.departments}
+            if department_id not in dept_ids:
+                continue
+        result.append(doc)
+    return result
+
+
+def search(db, question, department_id, entry_year, top_k=None, threshold=None):
+    top_k = top_k or ai_config.TOP_K
+    threshold = ai_config.RELEVANCE_THRESHOLD if threshold is None else threshold
+    docs = {d.document_id: d for d in applicable_documents(db, department_id, entry_year)}
+    if not docs:
+        return []
+    query_vec = embed([question])[0]
+    chunks = db.scalars(select(DocumentChunk).where(DocumentChunk.document_id.in_(list(docs.keys())))).all()
+    scored = []
+    for chunk in chunks:
+        score = cosine(query_vec, json.loads(chunk.embedding))
+        if score >= threshold:
+            scored.append((score, chunk))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [
+        {"score": round(score, 3), "chunk": chunk, "document": docs[chunk.document_id]}
+        for score, chunk in scored[:top_k]
+    ]

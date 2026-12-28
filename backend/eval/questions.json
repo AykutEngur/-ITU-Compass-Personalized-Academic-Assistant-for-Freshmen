@@ -1,0 +1,20 @@
+{
+  "note": "Evaluation set for the demo documents (WBS-6.3). Student: ISE, entry year 2024.",
+  "department_code": "ISE",
+  "entry_year": 2024,
+  "questions": [
+    {"question": "What happens if I fail a required course?", "expected_title": "Undergraduate Education Regulation", "expected_page": 2},
+    {"question": "If I get FF in a course do I need to repeat it?", "expected_title": "Undergraduate Education Regulation", "expected_page": 2},
+    {"question": "How many credits can I take if I am on academic probation?", "expected_title": "Undergraduate Education Regulation", "expected_page": 3},
+    {"question": "What is the attendance requirement for labs?", "expected_title": "Undergraduate Education Regulation", "expected_page": 1},
+    {"question": "What is the normal course load per semester?", "expected_title": "Undergraduate Education Regulation", "expected_page": 4},
+    {"question": "What GPA do I need to graduate?", "expected_title": "Undergraduate Education Regulation", "expected_page": 5},
+    {"question": "When is spring course registration?", "expected_title": "Academic Calendar 2026-2027", "expected_page": 2},
+    {"question": "When do fall final exams start?", "expected_title": "Academic Calendar 2026-2027", "expected_page": 1},
+    {"question": "How many working days must the internship be?", "expected_title": "ISE Internship Directive", "expected_page": 1},
+    {"question": "Can I do my internship abroad?", "expected_title": "ISE Internship Directive", "expected_page": 2},
+    {"question": "What is on the cafeteria menu today?", "expected_title": null},
+    {"question": "Who won the football match yesterday?", "expected_title": null},
+    {"question": "How do I apply for Erasmus?", "expected_title": null}
+  ]
+}

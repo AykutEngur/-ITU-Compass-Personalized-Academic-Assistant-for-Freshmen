@@ -1,0 +1,328 @@
+{
+  "note": "SAMPLE curriculum for the ITU Compass demo. Not the official ITU curriculum; replace with official data before use.",
+  "department_code": "ISE",
+  "entry_year_from": 2024,
+  "entry_year_to": 2025,
+  "courses": [
+    {
+      "course_code": "MAT 103E",
+      "name": "Mathematics I",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 1
+    },
+    {
+      "course_code": "PHY 101E",
+      "name": "Physics I",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 1
+    },
+    {
+      "course_code": "ISE 101",
+      "name": "Introduction to Information Systems",
+      "credits": 5,
+      "category": "REQUIRED",
+      "semester": 1
+    },
+    {
+      "course_code": "BLG 101E",
+      "name": "Introduction to Programming",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 1
+    },
+    {
+      "course_code": "ENG 101",
+      "name": "English I",
+      "credits": 4,
+      "category": "REQUIRED",
+      "semester": 1
+    },
+    {
+      "course_code": "KIM 101E",
+      "name": "General Chemistry",
+      "credits": 5,
+      "category": "REQUIRED",
+      "semester": 1
+    },
+    {
+      "course_code": "MAT 104E",
+      "name": "Mathematics II",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 2
+    },
+    {
+      "course_code": "PHY 102E",
+      "name": "Physics II",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 2
+    },
+    {
+      "course_code": "ISE 102",
+      "name": "Programming for Information Systems",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 2
+    },
+    {
+      "course_code": "ENG 102",
+      "name": "English II",
+      "credits": 4,
+      "category": "REQUIRED",
+      "semester": 2
+    },
+    {
+      "course_code": "MAT 281E",
+      "name": "Linear Algebra",
+      "credits": 5,
+      "category": "REQUIRED",
+      "semester": 2
+    },
+    {
+      "course_code": "ISE 201",
+      "name": "Data Structures",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 3
+    },
+    {
+      "course_code": "ISE 211",
+      "name": "Database Systems",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 3
+    },
+    {
+      "course_code": "MAT 271E",
+      "name": "Probability and Statistics",
+      "credits": 5,
+      "category": "REQUIRED",
+      "semester": 3
+    },
+    {
+      "course_code": "ISE 221",
+      "name": "Discrete Mathematics",
+      "credits": 5,
+      "category": "REQUIRED",
+      "semester": 3
+    },
+    {
+      "course_code": "ISE 315",
+      "name": "Analysis of Algorithms",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 4
+    },
+    {
+      "course_code": "ISE 302",
+      "name": "Operating Systems",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 4
+    },
+    {
+      "course_code": "ISE 222",
+      "name": "Systems Analysis and Design",
+      "credits": 5,
+      "category": "REQUIRED",
+      "semester": 4
+    },
+    {
+      "course_code": "ISE 231",
+      "name": "Web Programming",
+      "credits": 5,
+      "category": "REQUIRED",
+      "semester": 4
+    },
+    {
+      "course_code": "ISE 304",
+      "name": "Software Engineering",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 5
+    },
+    {
+      "course_code": "ISE 333",
+      "name": "Computer and Information Security",
+      "credits": 5,
+      "category": "REQUIRED",
+      "semester": 5
+    },
+    {
+      "course_code": "ISE 341",
+      "name": "Computer Networks",
+      "credits": 6,
+      "category": "REQUIRED",
+      "semester": 6
+    },
+    {
+      "course_code": "ISE 401",
+      "name": "Graduation Project I",
+      "credits": 8,
+      "category": "REQUIRED",
+      "semester": 7
+    },
+    {
+      "course_code": "ISE 402",
+      "name": "Graduation Project II",
+      "credits": 8,
+      "category": "REQUIRED",
+      "semester": 8
+    },
+    {
+      "course_code": "ISE 451",
+      "name": "Data Mining",
+      "credits": 5,
+      "category": "TECH_ELECTIVE",
+      "semester": 7
+    },
+    {
+      "course_code": "ISE 452",
+      "name": "Machine Learning",
+      "credits": 5,
+      "category": "TECH_ELECTIVE",
+      "semester": 7
+    },
+    {
+      "course_code": "ISE 453",
+      "name": "Cloud Computing",
+      "credits": 5,
+      "category": "TECH_ELECTIVE",
+      "semester": 7
+    },
+    {
+      "course_code": "ISE 454",
+      "name": "Mobile Application Development",
+      "credits": 5,
+      "category": "TECH_ELECTIVE",
+      "semester": 8
+    },
+    {
+      "course_code": "ISE 455",
+      "name": "Human-Computer Interaction",
+      "credits": 5,
+      "category": "TECH_ELECTIVE",
+      "semester": 8
+    }
+  ],
+  "prerequisites": [
+    {
+      "course_code": "MAT 104E",
+      "requires": "MAT 103E",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "PHY 102E",
+      "requires": "PHY 101E",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 102",
+      "requires": "BLG 101E",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ENG 102",
+      "requires": "ENG 101",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 201",
+      "requires": "ISE 102",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 211",
+      "requires": "ISE 102",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "MAT 271E",
+      "requires": "MAT 104E",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 221",
+      "requires": "MAT 103E",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 315",
+      "requires": "ISE 201",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 315",
+      "requires": "ISE 221",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 302",
+      "requires": "ISE 201",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 222",
+      "requires": "ISE 211",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 231",
+      "requires": "ISE 102",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 304",
+      "requires": "ISE 222",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 333",
+      "requires": "ISE 302",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 341",
+      "requires": "ISE 302",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 401",
+      "requires": "ISE 304",
+      "min_grade": "CC"
+    },
+    {
+      "course_code": "ISE 402",
+      "requires": "ISE 401",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 451",
+      "requires": "MAT 271E",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 452",
+      "requires": "MAT 271E",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 452",
+      "requires": "MAT 281E",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 453",
+      "requires": "ISE 341",
+      "min_grade": "DD"
+    },
+    {
+      "course_code": "ISE 454",
+      "requires": "ISE 231",
+      "min_grade": "DD"
+    }
+  ]
+}

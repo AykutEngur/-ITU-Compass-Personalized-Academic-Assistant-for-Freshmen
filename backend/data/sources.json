@@ -1,0 +1,65 @@
+{
+  "note": "Source list for the knowledge base (WBS-5.1). The demo uses the SAMPLE PDFs made by scripts/make_demo_documents.py. Before the final release, replace each sample with the official PDF from the ITU website and put its real URL, version and publication date here.",
+  "documents": [
+    {
+      "file": "regulation_2021_sample.pdf",
+      "title": "Undergraduate Education Regulation",
+      "document_type": "REGULATION",
+      "version": "2021 (sample)",
+      "publication_date": "2021-08-01",
+      "official_url": "https://example.edu/itu-compass-demo/regulation-2021",
+      "entry_year_from": null,
+      "entry_year_to": 2022,
+      "applicability_scope": "UNIVERSITY",
+      "department_codes": ""
+    },
+    {
+      "file": "regulation_2023_sample.pdf",
+      "title": "Undergraduate Education Regulation",
+      "document_type": "REGULATION",
+      "version": "2023 (sample)",
+      "publication_date": "2023-08-01",
+      "official_url": "https://example.edu/itu-compass-demo/regulation-2023",
+      "entry_year_from": null,
+      "entry_year_to": null,
+      "applicability_scope": "UNIVERSITY",
+      "department_codes": ""
+    },
+    {
+      "file": "calendar_2026_2027_sample.pdf",
+      "title": "Academic Calendar 2026-2027",
+      "document_type": "CALENDAR",
+      "version": "2026-2027 (sample)",
+      "publication_date": "2026-06-15",
+      "official_url": "https://example.edu/itu-compass-demo/calendar-2026-2027",
+      "entry_year_from": null,
+      "entry_year_to": null,
+      "applicability_scope": "UNIVERSITY",
+      "department_codes": ""
+    },
+    {
+      "file": "ise_internship_directive_sample.pdf",
+      "title": "ISE Internship Directive",
+      "document_type": "DIRECTIVE",
+      "version": "2024 (sample)",
+      "publication_date": "2024-09-01",
+      "official_url": "https://example.edu/itu-compass-demo/ise-internship",
+      "entry_year_from": 2024,
+      "entry_year_to": null,
+      "applicability_scope": "DEPARTMENT",
+      "department_codes": "ISE"
+    },
+    {
+      "file": "blg_internship_directive_sample.pdf",
+      "title": "BLG Internship Directive",
+      "document_type": "DIRECTIVE",
+      "version": "2024 (sample)",
+      "publication_date": "2024-09-01",
+      "official_url": "https://example.edu/itu-compass-demo/blg-internship",
+      "entry_year_from": null,
+      "entry_year_to": null,
+      "applicability_scope": "DEPARTMENT",
+      "department_codes": "BLG"
+    }
+  ]
+}

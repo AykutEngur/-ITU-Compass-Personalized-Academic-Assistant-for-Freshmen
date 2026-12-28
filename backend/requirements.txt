@@ -1,0 +1,15 @@
+fastapi==0.168.4
+uvicorn[standard]
+sqlalchemy==2.1.10
+pydantic==2.13.5
+email-validator
+bcrypt==5.1.0
+pyjwt==2.15.0
+python-dotenv
+python-multipart
+psycopg2-binary
+pymupdf
+networkx
+httpx
+pytest
+pytest-cov

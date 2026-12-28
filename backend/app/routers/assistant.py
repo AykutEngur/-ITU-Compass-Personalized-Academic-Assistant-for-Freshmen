@@ -1,0 +1,119 @@
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.deps import require_student
+from app.models import User
+from app.services.conversations import get_own_conversation, start_conversation, add_message, message_out
+from app.services.context import build_context, profile_summary
+from app.services.retrieval import search
+from app.services.embeddings import EmbeddingError
+from app.services.llm import llm_enabled, ask_llm, extractive_answer, cited_numbers, LlmUnavailable
+
+router = APIRouter(prefix="/api/assistant", tags=["assistant"])
+
+DISCLAIMER = "Answers do not replace official academic advising."
+COMPLETE_PROFILE = "Please complete your profile (department and entry year) first, so I can answer from the documents that apply to you."
+INSUFFICIENT = (
+    "I could not find reliable official information about this. "
+    "Please contact your academic advisor or the Student Affairs office."
+)
+SERVICE_NOTICE = "The assistant is temporarily unavailable. You can read the most relevant official sources below or ask again later."
+EMBED_NOTICE = "The assistant is temporarily unavailable. Please ask your question again later."
+
+
+class Question(BaseModel):
+    question: str
+    conversation_id: int | None = None
+
+
+def citations_for(passages, only=None):
+    """One citation per document. `only` limits it to the passage numbers [n] used in the answer."""
+    seen = {}
+    for i, p in enumerate(passages):
+        if only is not None and i + 1 not in only:
+            continue
+        doc = p["document"]
+        key = doc.document_id
+        if key not in seen:
+            seen[key] = {
+                "number": i + 1,
+                "numbers": [],
+                "document_id": doc.document_id,
+                "title": doc.title,
+                "version": doc.version,
+                "official_url": doc.official_url,
+                "pages": [],
+                "status": doc.status,
+            }
+        seen[key]["numbers"].append(i + 1)
+        if p["chunk"].page_number not in seen[key]["pages"]:
+            seen[key]["pages"].append(p["chunk"].page_number)
+    return list(seen.values())
+
+
+def not_stored_reply(conversation_id, content, status):
+    return {
+        "conversation_id": conversation_id,
+        "stored": False,
+        "reply": {"message_id": None, "sender": "ASSISTANT", "content": content, "evidence_status": status,
+                  "citations": [], "created_at": None},
+        "notice": DISCLAIMER,
+    }
+
+
+@router.post("/ask")
+def ask(data: Question, user: User = Depends(require_student), db: Session = Depends(get_db)):
+    question = data.question.strip()
+    if len(question) < 3:
+        raise HTTPException(status_code=422, detail="Please enter a question")
+    if len(question) > 1000:
+        raise HTTPException(status_code=422, detail="Your question is too long, please shorten it to 1000 characters")
+
+    conversation = None
+    if data.conversation_id:
+        conversation = get_own_conversation(db, user, data.conversation_id)
+        if conversation is None:
+            raise HTTPException(status_code=404, detail="Conversation not found")
+
+    profile = user.profile
+    if profile is None or profile.department_id is None or profile.entry_year is None:
+        # UC-04 A3: nothing is stored, the knowledge base is not searched and the LLM is not called.
+        return not_stored_reply(data.conversation_id, COMPLETE_PROFILE, "PROFILE_INCOMPLETE")
+
+    if conversation is None:
+        conversation = start_conversation(db, user, question)
+    history = build_context(db, conversation)
+    add_message(db, conversation, "STUDENT", question)
+
+    try:
+        passages = search(db, question, profile.department_id, profile.entry_year)
+    except EmbeddingError:
+        reply = add_message(db, conversation, "ASSISTANT", EMBED_NOTICE, "SERVICE_ERROR")
+        db.commit()
+        return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
+
+    if not passages:
+        reply = add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")
+        db.commit()
+        return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
+
+    if llm_enabled():
+        try:
+            answer = ask_llm(question, passages, history, profile_summary(profile))
+            used = cited_numbers(answer, len(passages))
+            if answer.strip().upper().startswith("INSUFFICIENT") or not used:
+                # An answer without a valid passage number is not treated as supported (FR-08, FR-09).
+                reply = add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")
+            else:
+                reply = add_message(db, conversation, "ASSISTANT", answer, "SUPPORTED", citations_for(passages, set(used)))
+        except LlmUnavailable:
+            # FR-22: service notice with links to the retrieved official sources.
+            reply = add_message(db, conversation, "ASSISTANT", SERVICE_NOTICE, "SERVICE_ERROR", citations_for(passages))
+    else:
+        used = [p for p in passages[:2] if p["score"] >= passages[0]["score"] * 0.8]
+        reply = add_message(db, conversation, "ASSISTANT", extractive_answer(used), "SUPPORTED", citations_for(used))
+
+    db.commit()
+    return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
