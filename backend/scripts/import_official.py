@@ -28,33 +28,45 @@ PROFILES = [
 ]
 
 
+def import_directive(db, admin, path=None):
+    existing = db.scalar(select(SourceDocument).where(SourceDocument.official_url == URL))
+    if not existing:
+        if path:
+            pdf = Path(path).read_bytes()
+        else:
+            try:
+                response = httpx.get(URL, timeout=30)
+                response.raise_for_status()
+                pdf = response.content
+            except httpx.ConnectError:
+                import subprocess
+                pdf = subprocess.check_output(["curl", "-fsS", "--max-time", "30", URL])
+        if hashlib.sha256(pdf).hexdigest() != DIGEST:
+            raise ValueError("Document changed. Review the new edition before import.")
+        existing = store_document(db, admin, dict(title=TITLE, version="Senato 894 · 15.10.2025",
+            document_type="DIRECTIVE", publication_date="2025-10-15", official_url=URL,
+            entry_year_from="", entry_year_to="", applicability_scope="UNIVERSITY",
+            department_codes=""), pdf, "staj.pdf")
+    if existing.status == "FAILED":
+        raise RuntimeError(existing.failure_reason)
+
+
 def run(path=None):
+    failed = []
     with SessionLocal() as db:
         seed(db)
         import_academics(db)
         admin = db.scalar(select(User).where(User.role == "ADMIN"))
-        import_regulations(db, admin)
-        import_calendar(db, admin)
-        existing = db.scalar(select(SourceDocument).where(SourceDocument.official_url == URL))
-        if not existing:
-            if path:
-                pdf = Path(path).read_bytes()
-            else:
-                try:
-                    response = httpx.get(URL, timeout=30)
-                    response.raise_for_status()
-                    pdf = response.content
-                except httpx.ConnectError:
-                    import subprocess
-                    pdf = subprocess.check_output(["curl", "-fsS", "--max-time", "30", URL])
-            if hashlib.sha256(pdf).hexdigest() != DIGEST:
-                raise ValueError("Document changed. Review the new edition before import.")
-            existing = store_document(db, admin, dict(title=TITLE, version="Senato 894 · 15.10.2025",
-                document_type="DIRECTIVE", publication_date="2025-10-15", official_url=URL,
-                entry_year_from="", entry_year_to="", applicability_scope="UNIVERSITY",
-                department_codes=""), pdf, "staj.pdf")
-        if existing.status == "FAILED":
-            raise RuntimeError(existing.failure_reason)
+        # Each web source is imported on its own, so one unreachable page does not stop the others.
+        for name, step in (("regulations", lambda: import_regulations(db, admin)),
+                           ("academic calendar", lambda: import_calendar(db, admin)),
+                           ("internship directive", lambda: import_directive(db, admin, path))):
+            try:
+                step()
+            except Exception as exc:
+                db.rollback()
+                failed.append(name)
+                print(f"WARNING: {name} not imported: {exc}", file=sys.stderr)
         for slug, name, code, areas, title, year in PROFILES:
             link = f"https://akademi.itu.edu.tr/en/{slug}/Publications"
             if not db.scalar(select(FacultyProfile).where(FacultyProfile.official_url == link)):
@@ -62,6 +74,8 @@ def run(path=None):
                     title="Prof. Dr." if slug == "sariel" else "Assoc. Prof. Dr.",
                     publications=[dict(title=title, year=year)], official_url=link,
                     last_verified_at="2026-12-28"))
+    if failed:
+        sys.exit("Official import incomplete: " + ", ".join(failed))
 
 
 if __name__ == "__main__":
