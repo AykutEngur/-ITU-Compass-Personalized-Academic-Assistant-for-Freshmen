@@ -8,5 +8,6 @@ if [ "${LOAD_DEMO_DATA:-0}" = "1" ]; then
   python -m scripts.seed_demo
   python -m scripts.seed_load
 fi
-python -m scripts.import_official
+# The API also starts when an ITU page cannot be reached from the host; the log then shows the warning.
+python -m scripts.import_official || echo "WARNING: official import failed, see the error above"
 exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}"
