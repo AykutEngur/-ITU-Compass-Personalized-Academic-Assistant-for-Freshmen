@@ -1,0 +1,51 @@
+# Render Blueprint for the ITU Compass demo/staging deployment (NFR-14).
+# Render: New > Blueprint > choose this repository. Steps and checks: docs/Deployment.md, "Render".
+# Free plan limits: a service sleeps after 15 minutes without traffic and needs about a minute to wake up,
+# the file system is temporary, and the free PostgreSQL database expires 30 days after it is created.
+
+services:
+  - type: web
+    name: itu-compass-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: sh start.sh
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass        # deploy main only after the GitHub Actions checks pass
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: itu-compass-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false                      # entered once in the Render Dashboard; never commit it
+      - key: CORS_ORIGINS
+        value: https://itu-compass-web.onrender.com   # must be the exact web address Render gives
+      - key: STORAGE_DIR
+        value: /tmp/storage              # temporary on the free plan; the official import runs again at start
+      - key: LOAD_DEMO_DATA
+        value: "1"                       # demo/staging only: sample ISE curriculum and demo accounts
+
+  - type: web
+    name: itu-compass-web
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NEXT_PUBLIC_API_URL          # Render passes it to the Docker build as a build argument
+        value: https://itu-compass-api.onrender.com   # must be the exact API address Render gives
+
+databases:
+  - name: itu-compass-db
+    plan: free
+    region: frankfurt
+    databaseName: itu_compass
+    user: itu_compass
+    postgresMajorVersion: "16"
