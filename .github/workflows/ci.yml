@@ -86,12 +86,18 @@ jobs:
     steps:
       - name: Deploy approved revision and verify running release
         env:
-          DEPLOY_HOOK: ${{ secrets.DEPLOY_HOOK }}
+          DEPLOY_HOOK: ${{ secrets.DEPLOY_HOOK }}          # Render deploy hook of itu-compass-api
+          DEPLOY_HOOK_WEB: ${{ secrets.DEPLOY_HOOK_WEB }}  # Render deploy hook of itu-compass-web
           HEALTH_URL: ${{ vars.HEALTH_URL }}
           WEB_URL: ${{ vars.WEB_URL }}
         run: |
           test -n "$DEPLOY_HOOK" && test -n "$HEALTH_URL" && test -n "$WEB_URL" || exit 1
-          curl -fsS --proto '=https' --max-time 30 -X POST "$DEPLOY_HOOK" -H 'Content-Type: application/json' -d "{\"revision\":\"$GITHUB_SHA\"}" >/dev/null
+          # Render deploy hooks take the commit as ?ref=; the API then reports it as revision (RENDER_GIT_COMMIT).
+          for hook in "$DEPLOY_HOOK" "$DEPLOY_HOOK_WEB"; do
+            test -n "$hook" || continue
+            case "$hook" in *\?*) sep='&' ;; *) sep='?' ;; esac
+            curl -fsS --proto '=https' --max-time 30 -X POST "${hook}${sep}ref=${GITHUB_SHA}" >/dev/null
+          done
           for attempt in {1..40}; do
             if curl -fsS --proto '=https' --max-time 10 "$HEALTH_URL" | jq -e --arg sha "$GITHUB_SHA" '.status=="ok" and .database=="ok" and .revision==$sha' && curl -fsS --proto '=https' --max-time 10 "$WEB_URL/login" >/dev/null; then
               exit 0
