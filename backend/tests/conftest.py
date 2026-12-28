@@ -10,6 +10,7 @@ os.environ["DATABASE_URL"] = f"sqlite:///{TMP}/test.db"
 os.environ["JWT_SECRET"] = "test-secret-key-for-itu-compass-tests"
 os.environ["STORAGE_DIR"] = os.path.join(TMP, "storage")
 os.environ.pop("RELEASE_SHA", None)
+os.environ.pop("RENDER_GIT_COMMIT", None)
 os.environ["COMPASS_FIXTURES"] = "1"
 os.environ["LLM_API_URL"] = ""
 os.environ["LLM_STRUCTURED"] = "0"
