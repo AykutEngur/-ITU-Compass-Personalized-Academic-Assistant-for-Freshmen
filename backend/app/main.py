@@ -52,6 +52,8 @@ def health():
     except Exception:
         return JSONResponse(status_code=503, content={"status": "unhealthy", "api": "ok", "database": "unavailable"})
     result = {"status": "ok", "api": "ok", "database": "ok"}
-    if os.getenv("RELEASE_SHA"):
-        result["revision"] = os.environ["RELEASE_SHA"]
+    # RELEASE_SHA is set by the host; Render sets RENDER_GIT_COMMIT to the deployed commit.
+    revision = os.getenv("RELEASE_SHA") or os.getenv("RENDER_GIT_COMMIT")
+    if revision:
+        result["revision"] = revision
     return result
