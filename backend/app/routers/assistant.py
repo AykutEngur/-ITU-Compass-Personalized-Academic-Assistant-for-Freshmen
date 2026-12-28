@@ -46,10 +46,14 @@ def citations_for(passages, only=None):
                 "title": doc.title,
                 "version": doc.version,
                 "official_url": doc.official_url,
+                "location": ("event" if doc.document_type == "CALENDAR" else "article")
+                    if getattr(doc,"storage_path","").endswith(".sections.json") else "page",
                 "pages": [],
+                "excerpts": [],
                 "status": doc.status,
             }
         seen[key]["numbers"].append(i + 1)
+        seen[key]["excerpts"].append({"page": p["chunk"].page_number, "text": p["chunk"].content})
         if p["chunk"].page_number not in seen[key]["pages"]:
             seen[key]["pages"].append(p["chunk"].page_number)
     return list(seen.values())
@@ -89,6 +93,15 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
     history = build_context(db, conversation)
     add_message(db, conversation, "STUDENT", question)
 
+    query = question.lower().replace("̇", "")
+    if (re.search(r"ders kay[ıi]?[td]", query) and re.search(r"ne zaman|hangi tarih|kaçında|hangi gün", query)
+            and not re.search("cezalı|yeniden", query)
+            and (not re.search("güz|bahar", query) or not re.search(r"uolp|çap|[1-4]\.?\s*sınıf", query))):
+        prompt = "Hangi yarıyıl ve kayıt grubu? Örneğin “Bahar UOLP ders kaydı ne zaman?” veya “Güz 2. sınıf ders kaydı ne zaman?”"
+        reply = add_message(db, conversation, "ASSISTANT", prompt, "INSUFFICIENT")
+        db.commit()
+        return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
+
     try:
         passages = search(db, question, profile.department_id, profile.entry_year)
     except EmbeddingError:
@@ -110,6 +123,10 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
                 any(len(n) > 6 or int(n) not in used for n in re.findall(r"\[(\d+)\]", claim))
                 for claim in claims
             )
+            if os.getenv("LLM_STRUCTURED") == "1" and len(used) == 1:
+                # The selected source text may itself contain multiple sentences.
+                suffix = f" [{used[0]}]"
+                invalid = not (answer.endswith(suffix) and answer[:-len(suffix)] in passages[used[0]-1]["chunk"].content)
             if answer.strip().upper().startswith("INSUFFICIENT") or not used or invalid:
                 # An answer without a valid passage number is not treated as supported (FR-08, FR-09).
                 reply = add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")

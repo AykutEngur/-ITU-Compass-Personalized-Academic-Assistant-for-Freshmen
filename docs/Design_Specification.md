@@ -570,6 +570,8 @@ API-->>Web: Render result or guidance
 
 #### UC-08 · Graduation
 
+The SBL tracker separates the 62-credit ITU plan from the 64-credit Binghamton outline. It caps elective credit at the group target and estimates GPA from recorded, graded ITU courses. Transition checks use DD in Programming I, Discrete Mathematics and Calculus II with GPA 1.90, then DC in Operating Systems and Algorithms. Graduation requires ITU GPA 2.00 and separate verification of internships and both institutions’ requirements. A course appearing on a class list earns no automatic credit.
+
 ```mermaid
 sequenceDiagram
 actor Student

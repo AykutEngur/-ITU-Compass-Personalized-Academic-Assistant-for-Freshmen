@@ -44,3 +44,10 @@ def test_modules_work_together_for_can(client):
     assert profile["curriculum"]["department_code"] == "ISE"
     assert len(courses) == 19
     assert dashboard["progress"]["earned_credits"] == graduation["earned_credits"]
+
+
+def test_release_openapi_matches_server():
+    import json
+    from pathlib import Path
+    contract = Path(__file__).resolve().parents[2] / "docs" / "openapi.json"
+    assert json.loads(contract.read_text(encoding="utf-8")) == app.openapi()

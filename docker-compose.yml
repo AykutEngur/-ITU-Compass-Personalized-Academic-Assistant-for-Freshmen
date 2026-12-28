@@ -22,6 +22,10 @@ services:
       STORAGE_DIR: /data/storage
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
       LLM_API_URL: ${LLM_API_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_STRUCTURED: ${LLM_STRUCTURED:-0}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-9}
+      TOP_K: ${TOP_K:-4}
       LLM_API_KEY: ${LLM_API_KEY:-}
     volumes:
       - storage:/data/storage

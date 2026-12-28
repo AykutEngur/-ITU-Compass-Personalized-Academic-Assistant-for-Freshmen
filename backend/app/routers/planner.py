@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -78,4 +78,44 @@ def graduation(user: User = Depends(require_student), db: Session = Depends(get_
     profile, courses, rules, requirements = student_curriculum(db, user)
     if not requirements:
         raise HTTPException(status_code=409, detail=NO_REQUIREMENTS)
-    return graduation_progress(courses, requirements, student_grades(db, profile))
+    grades = student_grades(db, profile)
+    result = graduation_progress(courses, requirements, grades)
+    if profile.department.code == "SBL" and {"ISE 102", "ISE 315"} <= {c.course_code for c in courses}:
+        from app.services.grades import grade_at_least, GRADE_POINTS
+        graded = [(c.credits, GRADE_POINTS[grades[c.course_code]]) for c in courses
+                  if grades.get(c.course_code) in GRADE_POINTS and c.credits]
+        credits = sum(cr for cr, _ in graded)
+        points = sum(cr * gp for cr, gp in graded)
+        result["suny"] = {
+            "estimate": round(points / credits, 3) if credits else None,
+            "entry_year": profile.entry_year,
+            "checks": [
+                {"term": term, "minimum": minimum,
+                 "pending": [code for code in codes if not grade_at_least(grades.get(code), minimum)],
+                 "threshold": threshold,
+                 "gpa_ok": points >= threshold * credits if credits and threshold else None}
+                for term, minimum, codes, threshold in [
+                    (3, "DD", ["ISE 102", "ISE 112", "MTH 102"], 1.9),
+                    (7, "DC", ["ISE 302", "ISE 315"], None),
+                    (8, None, [], 2.0),
+                ]
+            ],
+        }
+        if result["all_requirements_met"]:
+            result["notice"] = "ITU course requirements complete. Verify GPA, internship and both universities’ degree audits separately."
+    return result
+
+
+@router.post("/graduation/worksheet")
+def worksheet(file: UploadFile, user: User = Depends(require_student), db: Session = Depends(get_db)):
+    from app.services.degreeworks import parse_pdf
+    profile, *_ = student_curriculum(db, user)
+    if profile.department.code != "SBL":
+        raise HTTPException(403, "Select the SBL program to review this audit.")
+    raw = file.file.read(5_000_001)
+    if len(raw) > 5_000_000:
+        raise HTTPException(413, "Choose a PDF under 5 MB.")
+    try:
+        return parse_pdf(raw)
+    except ValueError:
+        raise HTTPException(422, "Cannot verify this layout. Use the original 2024–25 IS worksheet PDF with all four remaining credit totals.")

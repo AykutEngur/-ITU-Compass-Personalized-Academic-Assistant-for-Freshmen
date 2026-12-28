@@ -53,7 +53,10 @@ def validate_curriculum(db, data, existing=None):
         code = course.get("course_code")
         if not code or not course.get("name") or not isinstance(course.get("credits"), int):
             raise CurriculumError(f"Course {code or '?'} is missing code, name or credits")
-        if course["credits"] <= 0:
+        noncredit = course.get("category") == "NONCREDIT"
+        if noncredit and course["credits"] != 0:
+            raise CurriculumError(f"Non-credit course {code} must carry zero credits")
+        if course["credits"] <= 0 and not noncredit:
             raise CurriculumError(f"Course {code} must have more than 0 credits")
         if code in codes:
             raise CurriculumError(f"Course {code} appears twice")
@@ -221,5 +224,5 @@ def load_version(db, version_id):
 
 
 def student_grades(db, profile):
-    rows = db.scalars(select(CompletedCourse).where(CompletedCourse.profile_id == profile.profile_id)).all()
+    rows = db.scalars(select(CompletedCourse).join(Course).where(CompletedCourse.profile_id == profile.profile_id, Course.curriculum_version_id == profile.curriculum_version_id)).all()
     return latest_attempts([(r.course.course_code, r.semester, r.letter_grade) for r in rows])

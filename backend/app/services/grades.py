@@ -10,11 +10,11 @@ def is_valid_grade(grade):
 
 
 def is_passing(grade):
-    return grade in GRADE_POINTS and grade not in FAILING
+    return grade == "BL" or (grade in GRADE_POINTS and grade not in FAILING)
 
 
 def grade_at_least(grade, min_grade):
-    if not is_passing(grade):
+    if grade not in GRADE_POINTS or not is_passing(grade):
         return False
     return GRADE_POINTS[grade] >= GRADE_POINTS[min_grade]
 

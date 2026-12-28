@@ -83,6 +83,7 @@ export default function ProfilePage() {
           {profile?.notice && <div className="info">{profile.notice}</div>}
           {error && <div className="alert">{error}</div>}
 
+          <p className="info">SBL covers ITU semesters 1, 2, 5 and 6 only. ISE is a sample curriculum. Switching plans keeps previous records separate.</p>
           <label>Department</label>
           <select aria-label="Department" name="department_id" value={form.department_id} onChange={change} required className={errors.department_id ? "invalid" : ""}>
             <option value="">Choose your department</option>

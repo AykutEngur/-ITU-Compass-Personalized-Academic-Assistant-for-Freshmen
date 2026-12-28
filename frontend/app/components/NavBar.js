@@ -16,6 +16,7 @@ const STUDENT_LINKS = [
 export default function NavBar() {
   const router = useRouter();
   const pathname = usePathname();
+  const [scope, setScope] = useState("");
   const [user, setUser] = useState(null);
 
   useEffect(() => {
@@ -24,6 +25,8 @@ export default function NavBar() {
       return;
     }
     setUser(getUser());
+    if (getUser()?.role === "STUDENT") api("/api/profile").then(p => setScope(p.department?.code || "")).catch(() => {});
+
   }, [router]);
 
   async function logout() {
@@ -48,7 +51,8 @@ export default function NavBar() {
         <button onClick={logout}>Log out</button>
       </div>
     </nav>
-    {user?.email?.endsWith("@demo.itucompass.dev") && <div className="demo-banner">Demo account · Courses and events are examples. Confirm academic decisions with ITU.</div>}
+    {scope === "SBL" && <div className="demo-banner">ITU credits only · Check partner terms and progression rules under Graduation. <a href="https://obs.itu.edu.tr/public/DersPlan/DersPlanlariList?planTipiKodu=uolp&amp;programKodu=SBL_LS">Official plan</a></div>}
+    {scope === "ISE" && <div className="demo-banner">ISE · Sample curriculum. Choose SBL for the ITU portion of the SUNY program.</div>}
     </>
   );
 }

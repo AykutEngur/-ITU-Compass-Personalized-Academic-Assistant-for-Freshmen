@@ -8,7 +8,7 @@
 | New student with empty profile (Elif) | elif@demo.itucompass.dev | Demo12345 |
 | Administrator | admin@itucompass.dev | Set ADMIN_PASSWORD before initial setup |
 
-The student records, curriculum and events are examples. The initial official collection covers internships and four faculty profiles.
+Student records and the ISE curriculum are examples. The SBL plan covers only ITU terms. The 13 selected calendar events link to ITU. Chat also searches 71 calendar entries, the internship directive and three regulations. For registration dates specify the term and group, e.g. “Bahar UOLP ders kaydı ne zaman?” The Graduation page lists US terms separately from ITU credit progress. Check the GPA estimate against your transcript and confirm internships and transfer credits with both schools.
 
 ## Students
 
@@ -32,3 +32,13 @@ The admin panel has four tabs:
 ## Setup
 
 See [local setup](../README.md) and [deployment](Deployment.md). Use a separate application password. Administrator credentials are created on the first seed only.
+
+## Review a combined degree audit
+
+With an SBL profile, open Graduation and select the original Binghamton Degree Works PDF under Combined degree audit. Choose Review worksheet. This reader supports incomplete 2024–25 Information Systems audits that report shortfalls for all four credit blocks. The API processes the file in memory and the page discards results on navigation. Leave the page before sharing your screen.
+
+The combined totals already include accepted transfer credits. The ITU course percentage remains separate. The worksheet can include in-progress work. Its requirements percentage comes directly from Degree Works. Upload a refreshed audit after grade changes. The detected checklist may omit waivers or unrecognized requirements. Confirm writing substitutions, security electives, independent study, internships and DDP clearance with both schools.
+
+## Local credit scenario
+
+On the SBL graduation screen choose a JSON file with grades keyed by ITU course code, an applied Degree Works credit total, its transfer subtotal, and an accepted array of matching ITU course codes. For example, `{"grades":{"MTH 101":"AA","ISE 302":"IP"},"applied":4,"transfer":4,"accepted":["MTH 101"]}`. Use IP for current courses. This calculator assumes one-to-one credit transfers and a baseline without pending ITU courses. It does not grant credit or update the student profile. Reload the file to reset trial grades.

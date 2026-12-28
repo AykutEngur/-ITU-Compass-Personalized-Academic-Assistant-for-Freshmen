@@ -12,14 +12,14 @@ app/models_docs.py                     37      0   100%
 app/models_extra.py                    32      0   100%
 app/routers/__init__.py                 0      0   100%
 app/routers/admin.py                  157      9    94%
-app/routers/assistant.py               82      0   100%
+app/routers/assistant.py               92      2    98%
 app/routers/auth.py                    48      6    88%
-app/routers/completed_courses.py      102      4    96%
+app/routers/completed_courses.py      105      6    94%
 app/routers/conversations.py           23      2    91%
-app/routers/dashboard.py               42      1    98%
+app/routers/dashboard.py               45      3    93%
 app/routers/departments.py             12      0   100%
 app/routers/document_updates.py        28      2    93%
-app/routers/planner.py                 57      4    93%
+app/routers/planner.py                 80     16    80%
 app/routers/profile.py                 52      3    94%
 app/routers/saved_items.py             51      1    98%
 app/routers/supervisors.py             22      0   100%
@@ -32,22 +32,22 @@ app/services/ai_config.py              15      0   100%
 app/services/chunking.py               26      0   100%
 app/services/context.py                15      0   100%
 app/services/conversations.py          35      0   100%
-app/services/curriculum.py            141     11    92%
+app/services/curriculum.py            144     12    92%
+app/services/degreeworks.py            57      9    84%
 app/services/document_versions.py      19      0   100%
 app/services/embeddings.py             47      2    96%
 app/services/faculty_normalize.py      53      5    91%
 app/services/grades.py                 29      0   100%
-app/services/graduation.py             37      3    92%
-app/services/indexing.py               34      6    82%
-app/services/llm.py                    43      0   100%
+app/services/graduation.py             38      3    92%
+app/services/indexing.py               37      7    81%
+app/services/llm.py                    72      3    96%
 app/services/matching.py               25      0   100%
 app/services/pdf_text.py               19      2    89%
 app/services/planner.py                24      0   100%
 app/services/prerequisites.py          27      0   100%
 app/services/provenance.py             16      3    81%
-app/services/retrieval.py              64     12    81%
-app/services/whatif.py                 44      0   100%
+app/services/retrieval.py             120     17    86%
+app/services/whatif.py                 47      1    98%
 -------------------------------------------------------
-TOTAL                                1842     89    95%
-190 passed, 6 warnings in 38.89s
-sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+TOTAL                                2033    127    94%
+196 passed, 6 warnings in 45.08s

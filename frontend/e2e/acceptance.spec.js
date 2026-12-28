@@ -58,7 +58,35 @@ test("accessibility",async ({page,browserName})=>{
     if(route==="admin") await login(page,true);
     await page.goto("/"+route);
     await page.waitForLoadState("networkidle");
-    const {violations}=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-    expect.soft(violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),route).toEqual([]);
+    for (const tab of route === "admin" ? ["Documents","Curricula","Faculty profiles","Academic events"] : [null]) {
+      if(tab) await page.getByRole("button",{name:tab,exact:true}).click();
+      await page.setViewportSize({width:375,height:812});
+      await page.waitForLoadState("networkidle");
+      expect.soft(await page.evaluate(()=>document.documentElement.scrollWidth),tab || route).toBeLessThanOrEqual(375);
+      const {violations}=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+    expect.soft(violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),tab || route).toEqual([]);
+    }
   }
+});
+
+test("SBL partner plan and alternative sequence",async ({page,browserName})=>{
+  await page.setViewportSize({width:375,height:812});
+  await page.goto("/register");
+  await page.getByLabel("Display name").fill("Partner plan test");
+  await page.getByLabel("E-mail").fill("plan-"+browserName+Date.now()+"@example.org");
+  await page.getByLabel("Password").fill("TestPass123");
+  await page.getByRole("button",{name:"Register"}).click();
+  await page.waitForURL("**/profile");
+  const option=page.locator("option").filter({hasText:"(SBL)"});
+  await page.getByLabel("Department").selectOption(await option.getAttribute("value"));
+  await page.getByLabel("Entry year").selectOption("2024");
+  await page.getByLabel("Class level").selectOption("2");
+  await page.getByRole("button",{name:"Save profile"}).click();
+  await expect(page.locator(".success").first()).toBeVisible();
+  await page.goto("/graduation");
+  await page.getByText(/Suggested sequence/).click();
+  await page.getByText(/Alternative sequence/).click();
+  await expect(page.getByText(/HWS 215/)).toBeVisible();
+  await expect(page.getByText(/0 of 62 credits/)).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });

@@ -52,3 +52,7 @@ Default limits are 1,000 question characters, 6 recent messages, 4 passages, 18,
 ## Rules that never use the LLM
 
 Eligibility, course guidance, what-if and graduation progress are calculated by the rule engine in `services/`, so the same input always gives the same output.
+
+## Local delivery model
+
+Set LLM_STRUCTURED=1 for an endpoint supporting JSON Schema. The model selects a numbered excerpt or refuses. The server checks that the excerpt comes from the cited passage before attaching a page link. The local launcher selects one top passage for Llama 3.1 8B with a 13-second timeout. Run python -m scripts.acceptance_chat against a seeded demo with BASE_URL set to its API origin.

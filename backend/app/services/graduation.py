@@ -26,6 +26,7 @@ def graduation_progress(courses, requirements, grades):
             group_passed = [code for code in passed if by_code[code].category == req.category]
             group_credits = sum(by_code[code].credits for code in group_passed)
             needed = req.required_credits or 0
+            earned -= max(0, group_credits - needed)
             groups.append({
                 "category": req.category,
                 "description": req.description,

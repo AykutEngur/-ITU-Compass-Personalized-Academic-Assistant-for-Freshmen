@@ -118,6 +118,7 @@ function Assistant() {
           </div>
           <div className="box">
             <h2>Academic assistant</h2>
+            <p className="muted">Ask about internships, course rules and key dates. View the <a target="_blank" rel="noreferrer" href="https://www.sis.itu.edu.tr/TR/mevzuat/lisans-yonetmelik.php">undergraduate regulations</a> and <a target="_blank" rel="noreferrer" href="https://www.takvim.sis.itu.edu.tr/AkademikTakvim/TR/akademik-takvim/index.php?takvimadi=15">calendar</a>.</p>
             <div className="messages">
               {messages.length === 0 && (
                 <p className="muted">Ask about regulations, the academic calendar or your department's directives. Only indexed ITU documents can be used. Try “Staj yapabilmek için kaç kredi gerekli?”</p>
@@ -129,9 +130,13 @@ function Assistant() {
                   {m.sender === "ASSISTANT" && m.citations?.length > 0 && (
                     <div className="citations">
                       <b>Sources</b>
+                      {m.citations.map(c => c.excerpts?.length ? <details key={c.document_id}>
+                        <summary>Check the original wording · {c.title}</summary>
+                        {c.excerpts.map((x,i) => <blockquote key={i}>{c.location === "event" ? "Calendar" : (c.location || "page") + " " + x.page} · {x.text}</blockquote>)}
+                      </details> : null)}
                       {m.citations.flatMap((c) => c.pages.map((page) => (
-                        <a key={c.document_id + "-" + page} href={pageLink(c.official_url, page)} target="_blank" rel="noreferrer">
-                          [{(c.numbers || [c.number]).join(", ")}] {c.title} · {c.version} · page {page}
+                        <a key={c.document_id + "-" + page} href={c.location && c.location !== "page" ? c.official_url : pageLink(c.official_url, page)} target="_blank" rel="noreferrer">
+                          [{(c.numbers || [c.number]).join(", ")}] {c.title} · {c.version} · {c.location === "event" ? "Calendar" : (c.location || "page") + " " + page}
                         </a>
                       )))}
                     </div>

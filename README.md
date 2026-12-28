@@ -2,7 +2,11 @@
 
 ISE304 Software Engineering group project. A web app where ITU students ask questions answered from official documents with citations, plan courses with prerequisite checks and what-if scenarios, track graduation progress and find thesis supervisors.
 
-## Quick start
+## Local delivery
+
+Run **bash run-demo.sh** on macOS or Linux with Python 3.12, Node 22 and npm. Start Ollama with llama3.1:8b available for the model-assisted demo. First setup needs internet access. Use [the demonstration guide](docs/Demo.md) for credentials, the four-minute walkthrough and data boundaries.
+
+## Manual setup
 
 ```
 cd backend
@@ -41,6 +45,6 @@ Open http://localhost:3000 and log in with `can@demo.itucompass.dev` / `Demo1234
 | Samet Sav | QA & DevOps, Release Manager | faculty normalization, graduation criteria, demo seed, test setup, integration and acceptance tests, Docker, CI, user guide |
 | Yeşim Gündoğdu | Academic Rules & Graduation Planner | grades, curriculum validation, prerequisite graph, course guidance, what-if, graduation progress, sample curriculum |
 
-The demo transcript, ISE curricula and events are illustrative. The official importer adds one [ITU internship directive](https://df.itu.edu.tr/docs/librariesprovider60/gmi-m-21-05-2026/1-it%C3%BC-staj-genel-esaslar%C4%B1.pdf) and four manually curated faculty profiles. It requires HTTPS access or a reviewed PDF path as its argument. Without LLM_API_URL the assistant supplies official links and reports service unavailability. Never use ITU credentials.
+The demo transcript and ISE curricula are illustrative. The separate SBL plan includes 62 ITU credits and the calendar contains 13 selected events. The official importer indexes 86 articles across three regulations, 71 calendar entries and one [ITU internship directive](https://df.itu.edu.tr/docs/librariesprovider60/gmi-m-21-05-2026/1-it%C3%BC-staj-genel-esaslar%C4%B1.pdf) and four manually curated faculty profiles. HTTPS access is required for the regulations and calendar even when the internship PDF is supplied locally. Re-run the importer to refresh the sources. The calendar date in metadata is the retrieval date. The [Binghamton roadmap](https://www.binghamton.edu/international/dual-diploma-programs/roadmap.html) informs the separate 64-credit US outline and progression checks. Confirm equivalencies and the applicable plan at the fall 2026 boundary. Without LLM_API_URL the assistant supplies official links and reports service unavailability. Never use ITU credentials.
 
 See [deployment](docs/Deployment.md), [design](docs/Design_Specification.md) and [acceptance evidence](docs/Test_Specification.md).

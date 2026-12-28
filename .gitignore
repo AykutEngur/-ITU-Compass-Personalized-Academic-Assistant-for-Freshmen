@@ -16,3 +16,5 @@ htmlcov/
 frontend/test-results/
 frontend/playwright-report/
 backend/storage/*.pdf
+backend/storage/*.sections.json
+.demo/

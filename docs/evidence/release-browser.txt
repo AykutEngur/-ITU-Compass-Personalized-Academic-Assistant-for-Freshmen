@@ -1,0 +1,17 @@
+  ✓   1 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 768 (4.7s)
+  ✓   3 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 1440 (4.8s)
+  ✓   2 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 375 (4.8s)
+  ✓   5 [chromium] › e2e/acceptance.spec.js:72:1 › SBL partner plan and alternative sequence (715ms)
+  ✓   4 [chromium] › e2e/acceptance.spec.js:54:1 › accessibility (7.1s)
+  ✓   6 [firefox] › e2e/acceptance.spec.js:14:37 › student flow 375 (5.7s)
+  ✓   7 [firefox] › e2e/acceptance.spec.js:14:37 › student flow 768 (5.4s)
+  -   9 [firefox] › e2e/acceptance.spec.js:54:1 › accessibility
+  ✓  10 [firefox] › e2e/acceptance.spec.js:72:1 › SBL partner plan and alternative sequence (1.0s)
+  ✓   8 [firefox] › e2e/acceptance.spec.js:14:37 › student flow 1440 (5.2s)
+  ✓  11 [webkit] › e2e/acceptance.spec.js:14:37 › student flow 375 (4.8s)
+  ✓  12 [webkit] › e2e/acceptance.spec.js:14:37 › student flow 768 (4.4s)
+  -  13 [webkit] › e2e/acceptance.spec.js:54:1 › accessibility
+  ✓  15 [webkit] › e2e/acceptance.spec.js:72:1 › SBL partner plan and alternative sequence (844ms)
+  ✓  14 [webkit] › e2e/acceptance.spec.js:14:37 › student flow 1440 (4.4s)
+  2 skipped
+  13 passed (23.2s)

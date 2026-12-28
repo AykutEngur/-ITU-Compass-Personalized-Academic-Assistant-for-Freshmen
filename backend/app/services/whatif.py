@@ -35,6 +35,9 @@ def apply_changes(grades, changes, course_codes):
 def run_scenario(courses, rules, requirements, grades, changes):
     codes = {c.course_code for c in courses}
     new_grades = apply_changes(grades, changes, codes)
+    for course in courses:
+        if course.category == "NONCREDIT" and any(c["course_code"] == course.course_code for c in changes):
+            new_grades[course.course_code] = "BL" if is_passing(new_grades[course.course_code]) else "BZ"
 
     before_guidance = course_guidance(courses, rules, grades)
     after_guidance = course_guidance(courses, rules, new_grades)

@@ -1,0 +1,295 @@
+{
+  "source": "https://www.sis.itu.edu.tr/TR/ogrenci/lisans/ders-planlari/plan/SBL/201910.html",
+  "verified": "2026-12-28",
+  "department_code": "SBL",
+  "entry_year_from": 2019,
+  "entry_year_to": 2026,
+  "courses": [
+    {
+      "course_code": "MTH 101",
+      "name": "Calculus I",
+      "credits": 4,
+      "semester": 1,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "PHY 127",
+      "name": "Physics",
+      "credits": 3,
+      "semester": 1,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 111",
+      "name": "Linear Algebra",
+      "credits": 3,
+      "semester": 1,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ULP 101",
+      "name": "NewBeg.Fresh.Sem.&Serv to L. I",
+      "credits": 0,
+      "semester": 1,
+      "category": "NONCREDIT"
+    },
+    {
+      "course_code": "ISE 101",
+      "name": "Intro.to Information Sys. and",
+      "credits": 4,
+      "semester": 1,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "PHY 127L",
+      "name": "Physics Lab",
+      "credits": 1,
+      "semester": 1,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "TUR 101",
+      "name": "Türk Dili I",
+      "credits": 2,
+      "semester": 1,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "MTH 102",
+      "name": "Calculus II",
+      "credits": 4,
+      "semester": 2,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 112",
+      "name": "Discrete Mathematics",
+      "credits": 3,
+      "semester": 2,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 102",
+      "name": "Programming I",
+      "credits": 4,
+      "semester": 2,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ULP 102",
+      "name": "NewBeg.Fresh.Sem.&Serv toL. II",
+      "credits": 0,
+      "semester": 2,
+      "category": "NONCREDIT"
+    },
+    {
+      "course_code": "TUR 102",
+      "name": "Türk Dili II",
+      "credits": 2,
+      "semester": 2,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "GED 103",
+      "name": "Intr.to World Affairs",
+      "credits": 3,
+      "semester": 2,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 302",
+      "name": "Operating Systems",
+      "credits": 3,
+      "semester": 5,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 315",
+      "name": "Analysis of Algorithms",
+      "credits": 4,
+      "semester": 5,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 304",
+      "name": "SW Engineering",
+      "credits": 3,
+      "semester": 5,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ATA 101",
+      "name": "Atatürk İlk & İnkılap Trh I",
+      "credits": 2,
+      "semester": 5,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 305",
+      "name": "Database Systems",
+      "credits": 3,
+      "semester": 6,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 307",
+      "name": "IT Systems Analysis and Design",
+      "credits": 3,
+      "semester": 6,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ATA 102",
+      "name": "Atatürk İlk & İnkılap Trh II",
+      "credits": 2,
+      "semester": 6,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 316",
+      "name": "Informatics Ethics & Law",
+      "credits": 3,
+      "semester": 6,
+      "category": "REQUIRED"
+    },
+    {
+      "course_code": "ISE 306",
+      "name": "Computer Networks",
+      "credits": 3,
+      "category": "TECH_ELECTIVE",
+      "semester": null
+    },
+    {
+      "course_code": "ISE 308",
+      "name": "Artifical Intell. & Expert Sys",
+      "credits": 3,
+      "category": "TECH_ELECTIVE",
+      "semester": null
+    },
+    {
+      "course_code": "ISE 309",
+      "name": "Multimedia Systems",
+      "credits": 3,
+      "category": "TECH_ELECTIVE",
+      "semester": null
+    },
+    {
+      "course_code": "ISE 313",
+      "name": "WEB-Design & Management Tools",
+      "credits": 3,
+      "category": "TECH_ELECTIVE",
+      "semester": null
+    },
+    {
+      "course_code": "ISE 333",
+      "name": "Int. to Comp. & Inf. Security",
+      "credits": 3,
+      "category": "TECH_ELECTIVE",
+      "semester": null
+    }
+  ],
+  "prerequisites": [
+    {
+      "course_code": "MTH 102",
+      "requires": "MTH 101",
+      "min_grade": "DD"
+    }
+  ],
+  "graduation_requirements": [
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "MTH 101"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "PHY 127"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 111"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ULP 101"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 101"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "PHY 127L"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "TUR 101"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "MTH 102"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 112"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 102"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ULP 102"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "TUR 102"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "GED 103"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 302"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 315"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 304"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ATA 101"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 305"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 307"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ATA 102"
+    },
+    {
+      "requirement_type": "REQUIRED_COURSE",
+      "course_code": "ISE 316"
+    },
+    {
+      "requirement_type": "TOTAL_CREDITS",
+      "required_credits": 62,
+      "description": "ITU semesters only"
+    },
+    {
+      "requirement_type": "ELECTIVE_GROUP",
+      "category": "TECH_ELECTIVE",
+      "required_credits": 6,
+      "description": "Two technical electives in ITU semesters 5 and 6"
+    }
+  ]
+}

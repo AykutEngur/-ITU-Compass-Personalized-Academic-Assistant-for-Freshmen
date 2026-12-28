@@ -132,7 +132,8 @@ def run():
         if os.environ.get("COMPASS_FIXTURES") == "1":
             seed_documents(db, admin)
             seed_faculty(db)
-        seed_events(db)
+        if os.environ.get("COMPASS_FIXTURES") == "1":
+            seed_events(db)
         seed_students(db)
     finally:
         db.close()

@@ -70,7 +70,7 @@ export default function CompletedCourses({ curriculumId }) {
       <form onSubmit={submit} className="row">
         <div style={{ flex: 3 }}>
           <label>Course</label>
-          <select aria-label="Course code" value={form.course_code} onChange={(e) => setForm({ ...form, course_code: e.target.value })} className={error?.field === "course_code" ? "invalid" : ""}>
+          <select aria-label="Course code" value={form.course_code} onChange={(e) => setForm({ ...form, course_code: e.target.value, letter_grade: "" })} className={error?.field === "course_code" ? "invalid" : ""}>
             <option value="">Choose a course</option>
             {courses.map((c) => <option key={c.course_code} value={c.course_code}>{c.course_code} – {c.name}</option>)}
           </select>
@@ -86,7 +86,7 @@ export default function CompletedCourses({ curriculumId }) {
           <label>Grade</label>
           <select aria-label="Letter grade" value={form.letter_grade} onChange={(e) => setForm({ ...form, letter_grade: e.target.value })} className={error?.field === "letter_grade" ? "invalid" : ""}>
             <option value="">Grade</option>
-            {GRADES.map((g) => <option key={g}>{g}</option>)}
+            {(courses.find(c => c.course_code === form.course_code)?.category === "NONCREDIT" ? ["BL", "BZ"] : GRADES).map((g) => <option key={g}>{g}</option>)}
           </select>
         </div>
         <div style={{ flex: 1 }}>

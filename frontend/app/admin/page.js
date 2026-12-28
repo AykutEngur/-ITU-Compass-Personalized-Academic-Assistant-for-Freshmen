@@ -141,7 +141,7 @@ function Documents() {
                 <td>{d.version}</td>
                 <td className="muted">{d.applicability_scope === "UNIVERSITY" ? "University" : d.departments.join(", ")}</td>
                 <td>
-                  <span className={"tag " + STATUS_TAG[d.status]}>{d.status}</span><div className="muted">{d.indexed_pages} indexed pages · {d.chunks} chunks</div>
+                  <span className={"tag " + STATUS_TAG[d.status]}>{d.status}</span><div className="muted">{d.indexed_pages} indexed sections · {d.chunks} chunks</div>
                   {d.failure_reason && <div className="field-error">{d.failure_reason}</div>}
                 </td>
                 <td style={{ whiteSpace: "nowrap" }}>
@@ -405,9 +405,9 @@ export default function AdminPage() {
             {overview.student_accounts} student accounts · {overview.documents} documents · {overview.faculty_profiles} faculty profiles
           </p>
         )}
-        <div className="row" style={{ marginBottom: 16 }}>
+        <div className="row" style={{ marginBottom: 16, flexWrap: "wrap" }}>
           {Object.entries(TABS).map(([key, [label]]) => (
-            <button key={key} className={"small-btn" + (tab === key ? " primary" : "")} style={{ flex: 0, whiteSpace: "nowrap" }} onClick={() => setTab(key)}>{label}</button>
+            <button key={key} aria-pressed={tab === key} className={"small-btn" + (tab === key ? " primary" : "")} style={{ flex: 0, whiteSpace: "nowrap" }} onClick={() => setTab(key)}>{label}</button>
           ))}
         </div>
         {overview && <Current />}

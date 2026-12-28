@@ -1,0 +1,177 @@
+[
+  {
+    "question": "Staj genel esaslarının kapsamı ve amacı nedir?",
+    "seconds": 1.302,
+    "status": "SUPPORTED",
+    "pages": [
+      1
+    ],
+    "match": true
+  },
+  {
+    "question": "Bölüm staj komisyonunun görevleri nelerdir?",
+    "seconds": 0.757,
+    "status": "SUPPORTED",
+    "pages": [
+      2
+    ],
+    "match": true
+  },
+  {
+    "question": "Kariyer ve Staj Merkezinin görevleri hangi maddede başlar?",
+    "seconds": 0.729,
+    "status": "SUPPORTED",
+    "pages": [
+      2
+    ],
+    "match": true
+  },
+  {
+    "question": "Toplam zorunlu staj süresi en az kaç iş günüdür?",
+    "seconds": 0.766,
+    "status": "SUPPORTED",
+    "pages": [
+      3
+    ],
+    "match": true
+  },
+  {
+    "question": "Staj yapabilmek için en az kaç krediyi tamamlamış olmalıyım?",
+    "seconds": 0.746,
+    "status": "SUPPORTED",
+    "pages": [
+      3
+    ],
+    "match": true
+  },
+  {
+    "question": "Sanayi sektör odaklı staj tarihi ve süreleri nasıl belirlenir?",
+    "seconds": 0.747,
+    "status": "SUPPORTED",
+    "pages": [
+      4
+    ],
+    "match": true
+  },
+  {
+    "question": "Erasmus staj hibesi hakkında ne yazıyor?",
+    "seconds": 0.701,
+    "status": "SUPPORTED",
+    "pages": [
+      4
+    ],
+    "match": true
+  },
+  {
+    "question": "Yurtiçi ve yurtdışı kamu ve özel işyerlerinden nasıl staj yeri bulunur?",
+    "seconds": 0.747,
+    "status": "SUPPORTED",
+    "pages": [
+      5
+    ],
+    "match": true
+  },
+  {
+    "question": "Staj raporu ve ek belgelerin Portala yüklenmesi gerekiyor mu?",
+    "seconds": 0.737,
+    "status": "SUPPORTED",
+    "pages": [
+      6
+    ],
+    "match": true
+  },
+  {
+    "question": "Mezuniyet aşamasındaki öğrencilerin staj raporu takvimi nedir?",
+    "seconds": 0.758,
+    "status": "SUPPORTED",
+    "pages": [
+      7
+    ],
+    "match": true
+  },
+  {
+    "question": "Sayfa numarası sayfanın alt kısmında mı yer almalı?",
+    "seconds": 0.77,
+    "status": "SUPPORTED",
+    "pages": [
+      7
+    ],
+    "match": true
+  },
+  {
+    "question": "Şirketin resmi kaşesi gerekli mi?",
+    "seconds": 0.738,
+    "status": "SUPPORTED",
+    "pages": [
+      8
+    ],
+    "match": true
+  },
+  {
+    "question": "Staj raporu Bölüm Staj Komisyonu tarafından nasıl değerlendirilir?",
+    "seconds": 0.798,
+    "status": "SUPPORTED",
+    "pages": [
+      9
+    ],
+    "match": true
+  },
+  {
+    "question": "Meslek liselerinden mezun olduktan sonra çalışmak staj sayılır mı?",
+    "seconds": 0.871,
+    "status": "SUPPORTED",
+    "pages": [
+      10
+    ],
+    "match": true
+  },
+  {
+    "question": "Bu esaslar hangi Senato toplantısı ile yürürlüğe girdi?",
+    "seconds": 0.743,
+    "status": "SUPPORTED",
+    "pages": [
+      11
+    ],
+    "match": true
+  },
+  {
+    "question": "Yemekhane menüsü nedir?",
+    "seconds": 0.063,
+    "status": "INSUFFICIENT",
+    "pages": [],
+    "match": true
+  },
+  {
+    "question": "Yurt başvurusu ne zaman?",
+    "seconds": 0.005,
+    "status": "INSUFFICIENT",
+    "pages": [],
+    "match": true
+  },
+  {
+    "question": "Kütüphane kitap iade cezası nedir?",
+    "seconds": 0.034,
+    "status": "INSUFFICIENT",
+    "pages": [],
+    "match": true
+  },
+  {
+    "question": "How do I reset my email password?",
+    "seconds": 0.037,
+    "status": "INSUFFICIENT",
+    "pages": [],
+    "match": true
+  },
+  {
+    "question": "Which sports clubs offer tennis?",
+    "seconds": 0.031,
+    "status": "INSUFFICIENT",
+    "pages": [],
+    "match": true
+  },
+  {
+    "matches": 20,
+    "total": 20,
+    "p90_seconds": 0.798
+  }
+]

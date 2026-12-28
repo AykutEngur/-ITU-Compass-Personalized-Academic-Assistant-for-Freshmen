@@ -40,7 +40,10 @@ def validate_record(db, profile, data):
     if course is None:
         raise field_error("course_code", "This course is not in your curriculum")
     grade = data.letter_grade.strip().upper()
-    if not is_valid_grade(grade):
+    if course.category == "NONCREDIT":
+        if grade not in {"BL", "BZ"}:
+            raise field_error("letter_grade", "Choose BL or BZ for a non-credit course")
+    elif not is_valid_grade(grade):
         raise field_error("letter_grade", "Grade must be on the ITU letter-grade scale (AA ... FF, VF)")
     parsed = parse_semester(data.semester.strip())
     if parsed is None:
@@ -54,7 +57,7 @@ def validate_record(db, profile, data):
 
 
 def records_out(db, profile):
-    rows = db.scalars(select(CompletedCourse).where(CompletedCourse.profile_id == profile.profile_id)).all()
+    rows = db.scalars(select(CompletedCourse).join(Course).where(CompletedCourse.profile_id == profile.profile_id, Course.curriculum_version_id == profile.curriculum_version_id)).all()
     latest = {}
     for r in rows:
         code = r.course.course_code

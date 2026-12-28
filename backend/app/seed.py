@@ -8,7 +8,8 @@ from app.security import hash_password
 DEPARTMENTS = [
     ("YAP", "AI and Data Engineering"),
     ("SIB", "Cyber Security Engineering"),
-    ("ISE", "Information Systems Engineering"),
+    ("SBL", "Information Systems Engineering (SUNY) · ITU terms only"),
+    ("ISE", "Information Systems Engineering · sample plan"),
     ("BLG", "Computer Engineering"),
     ("EHB", "Electronics and Communication Engineering"),
     ("END", "Industrial Engineering"),

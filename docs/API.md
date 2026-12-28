@@ -37,6 +37,7 @@ Generated from the FastAPI routes. Interactive docs with request and response sc
 | document updates | POST | `/api/admin/documents/{document_id}/archive` | Administrator |
 | document updates | POST | `/api/admin/documents/{document_id}/retry` | Administrator |
 | planner | GET | `/api/graduation` | Student (own data only) |
+| planner | POST | `/api/graduation/worksheet` | SBL student, multipart PDF up to 5 MB, processed in memory |
 | planner | GET | `/api/planner/courses` | Student (own data only) |
 | planner | GET | `/api/planner/eligibility/{course_code}` | Student (own data only) |
 | planner | GET | `/api/planner/guidance` | Student (own data only) |

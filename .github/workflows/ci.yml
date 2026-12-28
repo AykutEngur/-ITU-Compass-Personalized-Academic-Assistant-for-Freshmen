@@ -78,7 +78,7 @@ jobs:
           npm run e2e
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
     needs: [backend, frontend, acceptance]
     environment: production
     runs-on: ubuntu-latest

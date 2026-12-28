@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from app.models_docs import DocumentChunk
 from app.services.pdf_text import extract_pages, PdfError
@@ -13,7 +14,10 @@ def process_document(db, document):
     document.chunks.clear()
     db.commit()
     try:
-        pages = extract_pages(document.storage_path)
+        if document.storage_path.endswith(".sections.json"):
+            pages = json.loads(Path(document.storage_path).read_text())
+        else:
+            pages = extract_pages(document.storage_path)
         chunks = chunk_pages(pages)
         vectors = embed([c["content"] for c in chunks])
         if not chunks or len(vectors) != len(chunks) or not all(vectors):

@@ -1,5 +1,7 @@
 """Import a reviewed, pinned ITU PDF and manually curated public profiles."""
 import hashlib
+from scripts.official_web import import_regulations, import_calendar
+from scripts.official_academics import import_academics
 from pathlib import Path
 import sys
 import httpx
@@ -29,15 +31,22 @@ PROFILES = [
 def run(path=None):
     with SessionLocal() as db:
         seed(db)
+        import_academics(db)
         admin = db.scalar(select(User).where(User.role == "ADMIN"))
+        import_regulations(db, admin)
+        import_calendar(db, admin)
         existing = db.scalar(select(SourceDocument).where(SourceDocument.official_url == URL))
         if not existing:
             if path:
                 pdf = Path(path).read_bytes()
             else:
-                response = httpx.get(URL, timeout=30)
-                response.raise_for_status()
-                pdf = response.content
+                try:
+                    response = httpx.get(URL, timeout=30)
+                    response.raise_for_status()
+                    pdf = response.content
+                except httpx.ConnectError:
+                    import subprocess
+                    pdf = subprocess.check_output(["curl", "-fsS", "--max-time", "30", URL])
             if hashlib.sha256(pdf).hexdigest() != DIGEST:
                 raise ValueError("Document changed. Review the new edition before import.")
             existing = store_document(db, admin, dict(title=TITLE, version="Senato 894 · 15.10.2025",

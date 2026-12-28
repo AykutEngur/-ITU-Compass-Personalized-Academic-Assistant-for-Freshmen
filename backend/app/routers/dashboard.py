@@ -52,6 +52,10 @@ def dashboard(user: User = Depends(require_student), db: Session = Depends(get_d
 
     today = date.today()
     events = widget("events", lambda: db.scalars(select(AcademicEvent).where(AcademicEvent.end_date >= today).order_by(AcademicEvent.start_date)).all())
+    # Previous local demo installations retain synthetic events. Keep records intact.
+    if any(e.link and "takvim.sis.itu.edu.tr" in e.link for e in events):
+        legacy = {"Fall 2026 final exams", "Spring 2027 course registration", "Spring 2027 add and drop week"}
+        events = [e for e in events if e.link or e.title not in legacy]
     saved = widget("saved_items", lambda: [item_out(i) for i in user_items(db, user)])
     recent = widget("recent_conversations", lambda: list_conversations(db, user, 5))
     return {

@@ -22,7 +22,7 @@ export function clearSession() {
 }
 
 export async function api(path, options = {}) {
-  const headers = { "Content-Type": "application/json" };
+  const headers = options.body instanceof FormData ? {} : { "Content-Type": "application/json" };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 

@@ -43,14 +43,14 @@ The [56 executable cases](../backend/tests/blackbox/test_blackbox.py) give each 
 
 | Test | Result | Scope |
 |---|---|---|
-| Backend | [190 passed, 95% statement coverage](evidence/coverage.txt) | Python 3.12, SQLite. Six dependency warnings. |
-| Frontend | 3 passed, production build succeeded | Node 22, Next.js 15.5.31 |
-| Browser | [9 student flows and 1 axe audit passed](evidence/browsers.txt) | Chromium, Firefox and WebKit at 375, 768 and 1440 px. axe ran in Chromium on nine routes. Other engines skipped the duplicate axe job. A separate run in installed Google Chrome passed all three widths and the axe audit. |
+| Backend | [196 passed, 94% statement coverage](evidence/coverage.txt) | Python 3.12, SQLite. Six dependency warnings. |
+| Frontend | 6 passed, production build succeeded | Node 22, Next.js 15.5.31 |
+| Browser | [12 student flows and 1 axe audit passed](evidence/release-browser.txt) | Chromium, Firefox and WebKit at 375, 768 and 1440 px. Chromium checked nine routes and all four admin tabs with axe. Each engine opened both US sequences at 375 px and verified zero initial credits. Other engines skipped the duplicate axe job. The two duplicate axe jobs are excluded from the pass count. |
 | Database | Passed | Local PostgreSQL, migrations applied twice, official import and health check. Connection loss simulated in pytest. |
-| Retrieval | [15/15 expected pages, 5/5 out-of-scope refusals](evidence/retrieval.txt) | One official internship PDF, local ranking. No generated-answer review. |
+| Retrieval | [15/15 expected pages, 5/5 out-of-scope refusals](evidence/retrieval.txt) | Internship questions against the expanded index. Separate local model checks matched fall finals, two registration windows and UOLP Article 19. See the local model run below. |
 | Matching | 5/5 expected first results, unrelated input empty | [Topic definitions](../backend/scripts/evaluate_faculty.py), four real profiles. Human relevance review pending. |
 | Local load | [700 successful reads, p95 56.4 ms](evidence/load.json) | SQLite, 10 separate accounts. Hosted test pending. |
-| Local chat | 20 HTTP successes, p90 7.8 ms | Model disabled. This measures fallback behavior only. |
+| Local chat | [20 local model requests, p90 0.798 s](evidence/local-llm.json) | Ollama Llama 3.1 8B selected verbatim evidence. All 15 expected pages and 5 refusals matched. This does not measure semantic correctness or hosted latency. |
 
 ### Acceptance still open
 
