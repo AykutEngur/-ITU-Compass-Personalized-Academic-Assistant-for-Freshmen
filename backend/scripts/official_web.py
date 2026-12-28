@@ -6,7 +6,10 @@ import re
 from datetime import date
 from pathlib import Path
 
+import ssl
 import subprocess
+
+import certifi
 import httpx
 from sqlalchemy import select
 
@@ -73,9 +76,21 @@ def import_regulations(db, admin):
         publish(db,admin,title,url,issued,"REGULATION",articles(source,count),joint)
 
 
+# www.sis.itu.edu.tr sends only its own certificate. The missing public Let's Encrypt intermediates are
+# kept in backend/certs and added to the normal CA bundle, so the chain is still fully verified.
+EXTRA_CA = Path(__file__).resolve().parent.parent / "certs" / "letsencrypt-gen-y.pem"
+
+
+def tls_context():
+    context = ssl.create_default_context(cafile=certifi.where())
+    if EXTRA_CA.exists():
+        context.load_verify_locations(cafile=str(EXTRA_CA))
+    return context
+
+
 def fetch(url):
     try:
-        response = httpx.get(url, timeout=30, follow_redirects=False)
+        response = httpx.get(url, timeout=30, follow_redirects=False, verify=tls_context())
         response.raise_for_status()
         return response.text
     except httpx.ConnectError:
