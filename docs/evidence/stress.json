@@ -1,0 +1,13 @@
+[
+  {
+    "test_id": "STRESS-01",
+    "requests": 3500,
+    "errors": 0,
+    "server_errors": 0,
+    "p50_ms": 171.2,
+    "p95_ms": 293.3,
+    "max_ms": 904.3,
+    "throughput_rps": 260.1,
+    "result": "PASS"
+  }
+]

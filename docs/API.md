@@ -13,9 +13,11 @@ Generated from the FastAPI routes. Interactive docs with request and response sc
 | admin | POST | `/api/admin/documents` | Administrator |
 | admin | GET | `/api/admin/events` | Administrator |
 | admin | POST | `/api/admin/events` | Administrator |
+| admin | PUT | `/api/admin/events/{event_id}` | Administrator |
 | admin | DELETE | `/api/admin/events/{event_id}` | Administrator |
 | admin | GET | `/api/admin/faculty` | Administrator |
 | admin | POST | `/api/admin/faculty` | Administrator |
+| admin | PUT | `/api/admin/faculty/{faculty_id}` | Administrator |
 | admin | DELETE | `/api/admin/faculty/{faculty_id}` | Administrator |
 | admin | GET | `/api/admin/overview` | Administrator |
 | assistant | POST | `/api/assistant/ask` | Student (own data only) |

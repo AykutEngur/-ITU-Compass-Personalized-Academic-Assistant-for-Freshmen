@@ -84,7 +84,7 @@ export default function ProfilePage() {
           {error && <div className="alert">{error}</div>}
 
           <label>Department</label>
-          <select name="department_id" value={form.department_id} onChange={change} required className={errors.department_id ? "invalid" : ""}>
+          <select aria-label="Department" name="department_id" value={form.department_id} onChange={change} required className={errors.department_id ? "invalid" : ""}>
             <option value="">Choose your department</option>
             {departments.map((d) => (
               <option key={d.department_id} value={d.department_id}>{d.name} ({d.code})</option>
@@ -92,20 +92,20 @@ export default function ProfilePage() {
           </select>
 
           <label>Entry year</label>
-          <select name="entry_year" value={form.entry_year} onChange={change} required className={errors.entry_year ? "invalid" : ""}>
+          <select aria-label="Entry year" name="entry_year" value={form.entry_year} onChange={change} required className={errors.entry_year ? "invalid" : ""}>
             <option value="">Choose your entry year</option>
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
           {errors.entry_year && <div className="field-error">{errors.entry_year}</div>}
 
           <label>Class level</label>
-          <select name="class_level" value={form.class_level} onChange={change} required className={errors.class_level ? "invalid" : ""}>
+          <select aria-label="Class level" name="class_level" value={form.class_level} onChange={change} required className={errors.class_level ? "invalid" : ""}>
             <option value="">Choose your class level</option>
             {[1, 2, 3, 4].map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
 
           <label>Research interests</label>
-          <textarea name="research_interests" rows={3} value={form.research_interests} onChange={change} placeholder="e.g. data analytics, AI in education" />
+          <textarea aria-label="Research interests" name="research_interests" rows={3} value={form.research_interests} onChange={change} placeholder="e.g. data analytics, AI in education" />
 
           {saved && profile?.curriculum && (
             <div className="success">

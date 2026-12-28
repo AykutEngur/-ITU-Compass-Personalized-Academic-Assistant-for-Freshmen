@@ -358,7 +358,7 @@ def test_unit_31_title_normalization():
 
 
 def test_unit_32_profile_without_url_rejected():
-    raw = {"name": "No Link", "title": "Dr.", "department_code": "ISE", "research_areas": "testing", "last_verified_at": "2026-12-01"}
+    raw = {"name": "No Link", "title": "Dr.", "department_code": "ISE", "research_areas": "testing", "publications": ["Research on testing"], "last_verified_at": "2026-12-01"}
     with pytest.raises(FacultyDataError):
         normalize_profile(raw)
     ok = normalize_profile({**raw, "official_url": "https://example.edu/no-link", "department_code": "ise"})

@@ -26,7 +26,7 @@ class PrerequisiteRule(Base):
     rule_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     course_id: Mapped[int] = mapped_column(ForeignKey("courses.course_id"))
     required_course_id: Mapped[int] = mapped_column(ForeignKey("courses.course_id"))
-    min_grade: Mapped[str] = mapped_column(String(2), default="DD")
+    min_grade: Mapped[str] = mapped_column(String(3), default="DD")
 
     course: Mapped[Course] = relationship(foreign_keys=[course_id])
     required_course: Mapped[Course] = relationship(foreign_keys=[required_course_id])
@@ -54,7 +54,7 @@ class CompletedCourse(Base):
     profile_id: Mapped[int] = mapped_column(ForeignKey("student_profiles.profile_id"))
     course_id: Mapped[int] = mapped_column(ForeignKey("courses.course_id"))
     semester: Mapped[str] = mapped_column(String(20))
-    letter_grade: Mapped[str] = mapped_column(String(2))
+    letter_grade: Mapped[str] = mapped_column(String(3))
 
     course: Mapped[Course] = relationship()
     profile: Mapped[StudentProfile] = relationship()

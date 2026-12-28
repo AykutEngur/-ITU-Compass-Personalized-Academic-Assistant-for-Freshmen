@@ -37,7 +37,7 @@ export default function NavBar() {
   const links = user?.role === "ADMIN" ? [["/admin", "Admin panel"]] : STUDENT_LINKS;
 
   return (
-    <div className="nav">
+    <><nav className="nav">
       <div className="logo">ITU <span>Compass</span></div>
       {links.map(([href, label]) => (
         <a key={href} href={href} className={pathname === href ? "active" : ""}>{label}</a>
@@ -47,6 +47,8 @@ export default function NavBar() {
         <span>|</span>
         <button onClick={logout}>Log out</button>
       </div>
-    </div>
+    </nav>
+    {user?.email?.endsWith("@demo.itucompass.dev") && <div className="demo-banner">Demo account · Courses and events are examples. Confirm academic decisions with ITU.</div>}
+    </>
   );
 }

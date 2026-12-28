@@ -1,20 +1,106 @@
 {
-  "note": "Evaluation set for the demo documents (WBS-6.3). Student: ISE, entry year 2024.",
   "department_code": "ISE",
   "entry_year": 2024,
   "questions": [
-    {"question": "What happens if I fail a required course?", "expected_title": "Undergraduate Education Regulation", "expected_page": 2},
-    {"question": "If I get FF in a course do I need to repeat it?", "expected_title": "Undergraduate Education Regulation", "expected_page": 2},
-    {"question": "How many credits can I take if I am on academic probation?", "expected_title": "Undergraduate Education Regulation", "expected_page": 3},
-    {"question": "What is the attendance requirement for labs?", "expected_title": "Undergraduate Education Regulation", "expected_page": 1},
-    {"question": "What is the normal course load per semester?", "expected_title": "Undergraduate Education Regulation", "expected_page": 4},
-    {"question": "What GPA do I need to graduate?", "expected_title": "Undergraduate Education Regulation", "expected_page": 5},
-    {"question": "When is spring course registration?", "expected_title": "Academic Calendar 2026-2027", "expected_page": 2},
-    {"question": "When do fall final exams start?", "expected_title": "Academic Calendar 2026-2027", "expected_page": 1},
-    {"question": "How many working days must the internship be?", "expected_title": "ISE Internship Directive", "expected_page": 1},
-    {"question": "Can I do my internship abroad?", "expected_title": "ISE Internship Directive", "expected_page": 2},
-    {"question": "What is on the cafeteria menu today?", "expected_title": null},
-    {"question": "Who won the football match yesterday?", "expected_title": null},
-    {"question": "How do I apply for Erasmus?", "expected_title": null}
+    {
+      "question": "Staj genel esaslarının kapsamı ve amacı nedir?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 1
+    },
+    {
+      "question": "Bölüm staj komisyonunun görevleri nelerdir?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 2
+    },
+    {
+      "question": "Kariyer ve Staj Merkezinin görevleri hangi maddede başlar?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 2
+    },
+    {
+      "question": "Toplam zorunlu staj süresi en az kaç iş günüdür?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 3
+    },
+    {
+      "question": "Staj yapabilmek için en az kaç krediyi tamamlamış olmalıyım?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 3
+    },
+    {
+      "question": "Sanayi sektör odaklı staj tarihi ve süreleri nasıl belirlenir?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 4
+    },
+    {
+      "question": "Erasmus staj hibesi hakkında ne yazıyor?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 4
+    },
+    {
+      "question": "Yurtiçi ve yurtdışı kamu ve özel işyerlerinden nasıl staj yeri bulunur?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 5
+    },
+    {
+      "question": "Staj raporu ve ek belgelerin Portala yüklenmesi gerekiyor mu?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 6
+    },
+    {
+      "question": "Mezuniyet aşamasındaki öğrencilerin staj raporu takvimi nedir?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 7
+    },
+    {
+      "question": "Sayfa numarası sayfanın alt kısmında mı yer almalı?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 7
+    },
+    {
+      "question": "Şirketin resmi kaşesi gerekli mi?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 8
+    },
+    {
+      "question": "Staj raporu Bölüm Staj Komisyonu tarafından nasıl değerlendirilir?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 9
+    },
+    {
+      "question": "Meslek liselerinden mezun olduktan sonra çalışmak staj sayılır mı?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 10
+    },
+    {
+      "question": "Bu esaslar hangi Senato toplantısı ile yürürlüğe girdi?",
+      "expected_title": "İTÜ Staj Genel Esasları",
+      "expected_page": 11
+    },
+    {
+      "question": "Yemekhane menüsü nedir?",
+      "expected_title": null,
+      "expected_page": null
+    },
+    {
+      "question": "Yurt başvurusu ne zaman?",
+      "expected_title": null,
+      "expected_page": null
+    },
+    {
+      "question": "Kütüphane kitap iade cezası nedir?",
+      "expected_title": null,
+      "expected_page": null
+    },
+    {
+      "question": "How do I reset my email password?",
+      "expected_title": null,
+      "expected_page": null
+    },
+    {
+      "question": "Which sports clubs offer tennis?",
+      "expected_title": null,
+      "expected_page": null
+    }
   ]
 }

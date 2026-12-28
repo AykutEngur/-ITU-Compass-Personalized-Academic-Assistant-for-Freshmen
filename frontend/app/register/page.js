@@ -42,13 +42,13 @@ export default function RegisterPage() {
           </div>
         )}
         <label>Display name</label>
-        <input name="display_name" value={form.display_name} onChange={change} className={errors.display_name ? "invalid" : ""} />
+        <input aria-label="Display name" name="display_name" value={form.display_name} onChange={change} className={errors.display_name ? "invalid" : ""} />
         {errors.display_name && <div className="field-error">{errors.display_name}</div>}
         <label>E-mail</label>
-        <input name="email" type="email" value={form.email} onChange={change} className={errors.email ? "invalid" : ""} />
+        <input aria-label="E-mail" name="email" type="email" value={form.email} onChange={change} className={errors.email ? "invalid" : ""} />
         {errors.email && <div className="field-error">{errors.email}</div>}
         <label>Password</label>
-        <input name="password" type="password" value={form.password} onChange={change} className={errors.password ? "invalid" : ""} />
+        <input aria-label="Password" name="password" type="password" value={form.password} onChange={change} className={errors.password ? "invalid" : ""} />
         {errors.password && <div className="field-error">{errors.password}</div>}
         <div className="note">At least 8 characters with a letter and a number. Do not use your ITU password.</div>
         <button className="btn" disabled={loading}>{loading ? "Creating account..." : "Register"}</button>

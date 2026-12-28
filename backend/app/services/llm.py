@@ -1,3 +1,4 @@
+import os
 import logging
 import re
 
@@ -14,7 +15,7 @@ class LlmUnavailable(Exception):
 
 SYSTEM_PROMPT = (
     "You are ITU Compass, an academic assistant for Istanbul Technical University students. "
-    "Answer ONLY with information from the numbered passages. Cite every statement with its passage number like [1]. "
+    "Answer ONLY with information from the numbered passages. End every sentence with its supporting passage number before punctuation, like [1]. "
     "If the passages do not contain the answer, reply exactly: INSUFFICIENT. Keep the answer short and clear."
 )
 
@@ -36,11 +37,14 @@ def build_messages(question, passages, history, profile_summary):
 
 
 def ask_llm(question, passages, history, profile_summary):
+    messages = build_messages(question, passages, history, profile_summary)
+    if sum(len(m["content"]) for m in messages) > int(os.getenv("LLM_MAX_CHARS", "18000")):
+        raise LlmUnavailable("Request budget exceeded")
     try:
         res = httpx.post(
             ai_config.LLM_API_URL,
             headers={"Authorization": f"Bearer {ai_config.LLM_API_KEY}"},
-            json={"model": ai_config.LLM_MODEL, "messages": build_messages(question, passages, history, profile_summary), "temperature": 0},
+            json={"model": ai_config.LLM_MODEL, "messages": messages, "max_tokens": 600, "temperature": 0},
             timeout=ai_config.LLM_TIMEOUT,
         )
         if res.status_code == 429:
@@ -60,7 +64,7 @@ def ask_llm(question, passages, history, profile_summary):
 
 def cited_numbers(answer, passage_count):
     """Passage numbers [n] used in the answer that refer to a passage that was actually sent."""
-    found = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
+    found = {int(n) for n in re.findall(r"\[(\d{1,6})\]", answer)}
     return sorted(n for n in found if 1 <= n <= passage_count)
 
 

@@ -4,6 +4,7 @@ import { api } from "../../lib/api";
 import NavBar from "../components/NavBar";
 
 export default function Supervisors() {
+  const [department, setDepartment] = useState("");
   const [query, setQuery] = useState("");
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
@@ -15,6 +16,7 @@ export default function Supervisors() {
 
   async function search(e) {
     e.preventDefault();
+    setDepartment("");
     setError("");
     try {
       setData(await api("/api/supervisors/match", { method: "POST", body: JSON.stringify({ query }) }));
@@ -36,7 +38,7 @@ export default function Supervisors() {
           <h2>Find a thesis supervisor</h2>
           <form onSubmit={search} className="row">
             <div style={{ flex: 5 }}>
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Research interests, thesis topic or keywords" />
+              <input aria-label="Research topic" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Research interests, thesis topic or keywords" />
             </div>
             <div style={{ flex: 1 }}><button className="btn" style={{ marginTop: 0 }}>Search</button></div>
           </form>
@@ -44,15 +46,20 @@ export default function Supervisors() {
         </div>
         {data && (
           <div style={{ marginTop: 18 }}>
-            <div className="info">{data.notice}</div>
+            {data.results.length > 0 && <label>Department
+              <select aria-label="Department" value={department} onChange={e => setDepartment(e.target.value)}>
+                <option value="">All departments</option>
+                {[...new Set(data.results.map(r => r.department_code))].map(code => <option key={code}>{code}</option>)}
+              </select></label>}
             {data.message && <p>{data.message}</p>}
             <div className="card-list">
-              {data.results.map((r) => (
+              {data.results.filter(r => !department || r.department_code === department).map((r) => (
                 <div className="box" key={r.faculty_id}>
                   <div className="row" style={{ justifyContent: "space-between" }}>
                     <h2 style={{ flex: 4 }}>{r.title} {r.name} <span className="muted">· {r.department_code}</span></h2>
                     <span className="tag" style={{ flex: 0, whiteSpace: "nowrap" }}>{r.score} shared term{r.score > 1 ? "s" : ""}</span>
                   </div>
+                  <p className="info">{data.notice}</p>
                   <p><b>Matched areas:</b> {r.matched_areas.join(", ") || r.shared_terms.join(", ")}</p>
                   {r.related_work.length > 0 && (
                     <p><b>Related work:</b> {r.related_work.map((w) => `${w.title}${w.year ? ` (${w.year})` : ""}`).join("; ")}</p>

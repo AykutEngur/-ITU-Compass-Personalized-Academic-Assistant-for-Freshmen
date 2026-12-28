@@ -8,12 +8,16 @@ from app.services.document_versions import on_activated
 
 
 def process_document(db, document):
+    document.status = "PROCESSING"
+    document.failure_reason = None
     document.chunks.clear()
-    db.flush()
+    db.commit()
     try:
         pages = extract_pages(document.storage_path)
         chunks = chunk_pages(pages)
         vectors = embed([c["content"] for c in chunks])
+        if not chunks or len(vectors) != len(chunks) or not all(vectors):
+            raise EmbeddingError("Embedding service returned incomplete data")
     except (PdfError, EmbeddingError) as e:
         document.status = "FAILED"
         document.failure_reason = str(e)[:500]

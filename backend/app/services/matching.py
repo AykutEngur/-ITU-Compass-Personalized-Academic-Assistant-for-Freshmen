@@ -39,7 +39,7 @@ def match_faculty(profiles, query):
             "score": len(shared),
             "shared_terms": sorted(shared),
             "matched_areas": matched_areas,
-            "related_work": related[:3],
+            "related_work": (related or pubs)[:3],
             "official_url": p.official_url,
             "last_verified_at": p.last_verified_at.isoformat(),
         })

@@ -1,3 +1,4 @@
+from app.services.provenance import official_url
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import select
@@ -24,5 +25,5 @@ def match(data: MatchRequest, user: User = Depends(require_student), db: Session
     if len(data.query.strip()) < 3:
         raise HTTPException(status_code=422, detail="Enter your research interests, a thesis topic or keywords")
     profiles = db.scalars(select(FacultyProfile)).all()
-    results = match_faculty(profiles, data.query)
+    results = match_faculty([p for p in profiles if official_url(p.official_url)], data.query)
     return {"results": results, "notice": NOTICE, "message": None if results else NO_MATCH}

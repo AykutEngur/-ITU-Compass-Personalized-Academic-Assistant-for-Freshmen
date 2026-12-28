@@ -7,7 +7,9 @@ ISE304 Software Engineering group project. A web app where ITU students ask ques
 ```
 cd backend
 pip install -r requirements.txt
+# Set ADMIN_PASSWORD before the first seed to enable administrator access.
 python -m scripts.seed_demo
+python -m scripts.import_official
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -39,4 +41,6 @@ Open http://localhost:3000 and log in with `can@demo.itucompass.dev` / `Demo1234
 | Samet Sav | QA & DevOps, Release Manager | faculty normalization, graduation criteria, demo seed, test setup, integration and acceptance tests, Docker, CI, user guide |
 | Yeşim Gündoğdu | Academic Rules & Graduation Planner | grades, curriculum validation, prerequisite graph, course guidance, what-if, graduation progress, sample curriculum |
 
-All demo documents, faculty profiles and curriculum data are samples written for the demo, not official ITU data.
+The demo transcript, ISE curricula and events are illustrative. The official importer adds one [ITU internship directive](https://df.itu.edu.tr/docs/librariesprovider60/gmi-m-21-05-2026/1-it%C3%BC-staj-genel-esaslar%C4%B1.pdf) and four manually curated faculty profiles. It requires HTTPS access or a reviewed PDF path as its argument. Without LLM_API_URL the assistant supplies official links and reports service unavailability. Never use ITU credentials.
+
+See [deployment](docs/Deployment.md), [design](docs/Design_Specification.md) and [acceptance evidence](docs/Test_Specification.md).

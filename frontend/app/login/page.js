@@ -40,9 +40,9 @@ export default function LoginPage() {
         {info && <div className="info">{info}</div>}
         {error && <div className="alert">{error}</div>}
         <label>E-mail</label>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input aria-label="E-mail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <label>Password</label>
-        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <input aria-label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         <button className="btn" disabled={loading}>{loading ? "Logging in..." : "Log in"}</button>
         <div className="links">
           No account yet? <a href="/register">Register</a>

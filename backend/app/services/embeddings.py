@@ -46,9 +46,15 @@ def remote_embeddings(texts):
             timeout=ai_config.EMBEDDING_TIMEOUT,
         )
         res.raise_for_status()
-        return [item["embedding"] for item in res.json()["data"]]
+        data = res.json()["data"]
+        if len(data) != len(texts):
+            raise ValueError("Incomplete response")
+        vectors = [item["embedding"] for item in sorted(data, key=lambda item: item.get("index", 0))]
+        if not all(vectors) or len({len(v) for v in vectors}) != 1:
+            raise ValueError("Invalid vectors")
+        return vectors
     except Exception as e:
-        raise EmbeddingError(str(e))
+        raise EmbeddingError("Embedding service unavailable or invalid response") from e
 
 
 def embed(texts):

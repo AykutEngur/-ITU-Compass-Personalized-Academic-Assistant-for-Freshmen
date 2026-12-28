@@ -11,7 +11,7 @@
 | LLM Service (UT-03) | Any OpenAI-compatible chat API | set by `LLM_API_URL` |
 | Embedding Service (UT-04) | Any OpenAI-compatible embedding API | set by `EMBEDDING_API_URL` |
 
-When `LLM_API_URL` is empty the assistant answers by quoting the best passages (extractive mode). When `EMBEDDING_API_URL` is empty a local keyword-hashing embedding is used. This lets the demo run with no API keys. Real services can be switched on in `.env` without code changes.
+An unset LLM endpoint returns SERVICE_ERROR and source links when evidence exists. Extractive responses and example.edu data are isolated to the fixture suite. A change of embedding model requires re-indexing.
 
 ## Backend modules
 
@@ -43,11 +43,11 @@ Embeddings are stored as JSON text in `document_chunks.embedding` and compared i
 1. The frontend sends `POST /api/assistant/ask` with the JWT.
 2. `require_student` checks the token signature, expiry, role and token version.
 3. If the profile has no department or entry year, the assistant asks the student to complete it and nothing is stored (UC-04 A3). Otherwise the question is stored.
-4. `retrieval.search` keeps only applicable documents (status, entry year, department) and ranks their chunks by cosine similarity.
-5. No chunk at or above the threshold → "no reliable information" reply. Otherwise the LLM answers from the numbered passages, or the best passages are quoted. Only the passages whose numbers [n] appear in the answer are cited; an answer without a valid number is stored as INSUFFICIENT.
+4. Search filters by status, official domain, department and year. Local retrieval combines term and adjacent-pair overlap with cosine similarity. Remote retrieval uses cosine similarity.
+5. Insufficient evidence skips generation. Every generated sentence needs a valid passage number. Source numbers alone cannot establish factual entailment.
 6. The reply, its citations and evidence status are stored in the conversation; each cited document page is also stored in the `citations` table.
 
-Timeouts: embedding 5 s and LLM 9 s, so a reply stays within the 15-second target of NFR-05. Without `JWT_SECRET` a random key is used for that run only; set it in `.env` or Docker Compose.
+Default limits are 1,000 question characters, 6 recent messages, 4 passages, 18,000 input characters, 600 output tokens, 5 seconds for embeddings and 9 seconds for generation. Measure end-to-end latency separately.
 
 ## Rules that never use the LLM
 

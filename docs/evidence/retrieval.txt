@@ -1,0 +1,24 @@
+OK   Staj genel esaslarının kapsamı ve amacı nedir? -> İTÜ Staj Genel Esasları p.1 (0.678)
+OK   Bölüm staj komisyonunun görevleri nelerdir? -> İTÜ Staj Genel Esasları p.2 (0.743)
+OK   Kariyer ve Staj Merkezinin görevleri hangi maddede başlar? -> İTÜ Staj Genel Esasları p.2 (0.627)
+OK   Toplam zorunlu staj süresi en az kaç iş günüdür? -> İTÜ Staj Genel Esasları p.3 (0.9)
+OK   Staj yapabilmek için en az kaç krediyi tamamlamış olmalıyım? -> İTÜ Staj Genel Esasları p.3 (0.73)
+OK   Sanayi sektör odaklı staj tarihi ve süreleri nasıl belirlenir? -> İTÜ Staj Genel Esasları p.4 (0.758)
+OK   Erasmus staj hibesi hakkında ne yazıyor? -> İTÜ Staj Genel Esasları p.4 (1.0)
+OK   Yurtiçi ve yurtdışı kamu ve özel işyerlerinden nasıl staj yeri bulunur? -> İTÜ Staj Genel Esasları p.5 (0.742)
+OK   Staj raporu ve ek belgelerin Portala yüklenmesi gerekiyor mu? -> İTÜ Staj Genel Esasları p.6 (0.817)
+OK   Mezuniyet aşamasındaki öğrencilerin staj raporu takvimi nedir? -> İTÜ Staj Genel Esasları p.7 (0.837)
+OK   Sayfa numarası sayfanın alt kısmında mı yer almalı? -> İTÜ Staj Genel Esasları p.7 (0.897)
+OK   Şirketin resmi kaşesi gerekli mi? -> İTÜ Staj Genel Esasları p.8 (0.673)
+OK   Staj raporu Bölüm Staj Komisyonu tarafından nasıl değerlendirilir? -> İTÜ Staj Genel Esasları p.9 (1.0)
+OK   Meslek liselerinden mezun olduktan sonra çalışmak staj sayılır mı? -> İTÜ Staj Genel Esasları p.10 (0.74)
+OK   Bu esaslar hangi Senato toplantısı ile yürürlüğe girdi? -> İTÜ Staj Genel Esasları p.11 (0.613)
+OK   [out of scope] Yemekhane menüsü nedir? -> no passage
+OK   [out of scope] Yurt başvurusu ne zaman? -> no passage
+OK   [out of scope] Kütüphane kitap iade cezası nedir? -> no passage
+OK   [out of scope] How do I reset my email password? -> no passage
+OK   [out of scope] Which sports clubs offer tennis? -> no passage
+
+Top-1 retrieval accuracy: 15/15
+Out-of-scope questions refused: 5/5
+Passages from another department: 0

@@ -21,3 +21,19 @@ input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cdd3df;
 .note { font-size: 13px; color: #777; margin-top: 6px; }
 .links { margin-top: 16px; font-size: 14px; text-align: center; }
 a { color: #1f2f5c; }
+
+:focus-visible { outline: 3px solid #145aca; outline-offset: 3px; }
+.nav :focus-visible { outline-color: #ffdd67; }
+body .muted, body .note, body .notice { color: #555e70; }
+body .field-error, body .link-btn, body .small-btn.danger { color: #a62727; }
+.box, .card, .list li, .row > *, .grid2 > *, .grid3 > * { min-width: 0; overflow-wrap: anywhere; }
+.box { overflow-x: auto; }
+@media (max-width: 900px) {
+  body .nav { flex-wrap: wrap; height: auto; padding: 12px; gap: 6px; }
+  body .nav .right { flex-wrap: wrap; }
+  body .grid2, body .grid3, body .chat { grid-template-columns: minmax(0, 1fr) !important; }
+  body .box { padding: 14px; }
+  body .row > div { min-width: min(130px, 100%); }
+  .list li { flex-wrap: wrap; }
+}
+.demo-banner { text-align:center; padding:8px 16px; background:#fff6dd; color:#584312; font-size:13px; }

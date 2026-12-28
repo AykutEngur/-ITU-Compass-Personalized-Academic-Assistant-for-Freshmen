@@ -81,50 +81,50 @@ function Documents() {
         <h2>Upload a document</h2>
         {message && <div className="info">{message}</div>}
         <label>PDF file</label>
-        <input type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files[0])} />
+        <input aria-label="PDF document" type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files[0])} />
         {err("file")}
         <label>Title</label>
-        <input name="title" value={form.title} onChange={change} className={errors.title ? "invalid" : ""} />
+        <input aria-label="Title" name="title" value={form.title} onChange={change} className={errors.title ? "invalid" : ""} />
         {err("title")}
         <div className="row">
           <div>
             <label>Type</label>
-            <select name="document_type" value={form.document_type} onChange={change}>
+            <select aria-label="Document type" name="document_type" value={form.document_type} onChange={change}>
               {["REGULATION", "CURRICULUM", "CALENDAR", "DIRECTIVE", "OTHER"].map((t) => <option key={t}>{t}</option>)}
             </select>
           </div>
           <div>
             <label>Version</label>
-            <input name="version" value={form.version} onChange={change} className={errors.version ? "invalid" : ""} />
+            <input aria-label="Version" name="version" value={form.version} onChange={change} className={errors.version ? "invalid" : ""} />
             {err("version")}
           </div>
         </div>
         <label>Publication date</label>
-        <input name="publication_date" type="date" value={form.publication_date} onChange={change} className={errors.publication_date ? "invalid" : ""} />
+        <input aria-label="Publication date" name="publication_date" type="date" value={form.publication_date} onChange={change} className={errors.publication_date ? "invalid" : ""} />
         {err("publication_date")}
         <label>Official URL</label>
-        <input name="official_url" value={form.official_url} onChange={change} className={errors.official_url ? "invalid" : ""} />
+        <input aria-label="Official URL" name="official_url" value={form.official_url} onChange={change} className={errors.official_url ? "invalid" : ""} />
         {err("official_url")}
         <div className="row">
           <div>
             <label>Entry years from</label>
-            <input name="entry_year_from" value={form.entry_year_from} onChange={change} placeholder="any" />
+            <input aria-label="Entry year from" name="entry_year_from" value={form.entry_year_from} onChange={change} placeholder="any" />
           </div>
           <div>
             <label>to</label>
-            <input name="entry_year_to" value={form.entry_year_to} onChange={change} placeholder="open" />
+            <input aria-label="Entry year to" name="entry_year_to" value={form.entry_year_to} onChange={change} placeholder="open" />
             {err("entry_year_to")}
           </div>
         </div>
         <label>Applies to</label>
-        <select name="applicability_scope" value={form.applicability_scope} onChange={change}>
+        <select aria-label="Applicability scope" name="applicability_scope" value={form.applicability_scope} onChange={change}>
           <option value="UNIVERSITY">University-wide</option>
           <option value="DEPARTMENT">Specific departments</option>
         </select>
         {form.applicability_scope === "DEPARTMENT" && (
           <>
             <label>Department codes (comma separated)</label>
-            <input name="department_codes" value={form.department_codes} onChange={change} placeholder="ISE, BLG" className={errors.department_codes ? "invalid" : ""} />
+            <input aria-label="Department codes" name="department_codes" value={form.department_codes} onChange={change} placeholder="ISE, BLG" className={errors.department_codes ? "invalid" : ""} />
             {err("department_codes")}
           </>
         )}
@@ -141,10 +141,20 @@ function Documents() {
                 <td>{d.version}</td>
                 <td className="muted">{d.applicability_scope === "UNIVERSITY" ? "University" : d.departments.join(", ")}</td>
                 <td>
-                  <span className={"tag " + STATUS_TAG[d.status]}>{d.status}</span>
+                  <span className={"tag " + STATUS_TAG[d.status]}>{d.status}</span><div className="muted">{d.indexed_pages} indexed pages · {d.chunks} chunks</div>
                   {d.failure_reason && <div className="field-error">{d.failure_reason}</div>}
                 </td>
                 <td style={{ whiteSpace: "nowrap" }}>
+                  <button className="small-btn" onClick={() => {
+                    setForm({...EMPTY_DOC, title:d.title, document_type:d.document_type, applicability_scope:d.applicability_scope,
+                      department_codes:d.departments.join(","), entry_year_from:d.entry_year_from ?? "", entry_year_to:d.entry_year_to ?? ""});
+                    setFile(null);
+                    setErrors({});
+                    const input = document.querySelector('input[type="file"]');
+                    input.value = "";
+                    input.focus();
+                    setMessage("Select a new PDF and enter its version, date and official URL.");
+                  }}>Upload new version</button>{" "}
                   {d.status === "FAILED" && <button className="small-btn" onClick={() => action(d.document_id, "retry")}>Retry</button>}{" "}
                   {d.status !== "ARCHIVED" && <button className="small-btn danger" onClick={() => action(d.document_id, "archive")}>Archive</button>}
                 </td>
@@ -172,8 +182,9 @@ function Faculty() {
     e.preventDefault();
     setError("");
     try {
-      const pubs = form.publications.split("\n").filter((x) => x.trim()).map((t) => ({ title: t }));
-      await api("/api/admin/faculty", { method: "POST", body: JSON.stringify({ ...form, publications: pubs }) });
+      const pubs = form.publications.split("\n").filter((x) => x.trim()).map(t => form.original?.find(p => p.title === t) || {title:t});
+      const {original, faculty_id, ...fields} = form;
+      await api("/api/admin/faculty" + (faculty_id ? "/" + faculty_id : ""), { method: faculty_id ? "PUT" : "POST", body: JSON.stringify({ ...fields, publications: pubs }) });
       setForm(empty);
       load();
     } catch (err) {
@@ -192,18 +203,18 @@ function Faculty() {
   return (
     <div className="grid2" style={{ gridTemplateColumns: "1fr 1.6fr" }}>
       <form className="box" onSubmit={add}>
-        <h2>Add faculty profile</h2>
+        <h2>{form.faculty_id ? "Edit" : "Add"} faculty profile</h2>
         {error && <div className="alert">{error}</div>}
-        <label>Name</label><input name="name" value={form.name} onChange={ch} />
+        <label>Name</label><input aria-label="Name" name="name" value={form.name} onChange={ch} />
         <div className="row">
-          <div><label>Title</label><input name="title" value={form.title} onChange={ch} placeholder="Prof. Dr." /></div>
-          <div><label>Department</label><input name="department_code" value={form.department_code} onChange={ch} /></div>
+          <div><label>Title</label><input aria-label="Title" name="title" value={form.title} onChange={ch} placeholder="Prof. Dr." /></div>
+          <div><label>Department</label><input aria-label="Department" name="department_code" value={form.department_code} onChange={ch} /></div>
         </div>
-        <label>Research areas (comma separated)</label><input name="research_areas" value={form.research_areas} onChange={ch} />
-        <label>Publications or projects (one per line)</label><textarea name="publications" rows={3} value={form.publications} onChange={ch} />
-        <label>Official profile URL</label><input name="official_url" value={form.official_url} onChange={ch} />
-        <label>Last verified</label><input name="last_verified_at" type="date" value={form.last_verified_at} onChange={ch} />
-        <button className="btn">Save profile</button>
+        <label>Research areas (comma separated)</label><input aria-label="Research areas" name="research_areas" value={form.research_areas} onChange={ch} />
+        <label>Publications or projects (one per line)</label><textarea aria-label="Publications" name="publications" rows={3} value={form.publications} onChange={ch} />
+        <label>Official profile URL</label><input aria-label="Official URL" name="official_url" value={form.official_url} onChange={ch} />
+        <label>Last verified</label><input aria-label="Last verified" name="last_verified_at" type="date" value={form.last_verified_at} onChange={ch} />
+        <button className="btn">Save profile</button>{form.faculty_id && <button type="button" onClick={() => setForm(empty)}>Cancel</button>}
       </form>
       <div className="box">
         <h2>Faculty profiles ({list.length})</h2>
@@ -211,7 +222,10 @@ function Faculty() {
           {list.map((f) => (
             <li key={f.faculty_id}>
               <span><b>{f.title} {f.name}</b> · {f.department_code}<div className="muted">{f.research_areas.join(", ")}</div></span>
-              <button className="link-btn" onClick={() => remove(f.faculty_id)}>Delete</button>
+              <button className="link-btn" onClick={() => {
+                setForm({...f, research_areas:f.research_areas.join(", "), original:f.publications, publications:f.publications.map(p => p.title).join("\n")});
+                document.querySelector('input[name="name"]').focus();
+              }}>Edit</button><button className="link-btn" onClick={() => remove(f.faculty_id)}>Delete</button>
             </li>
           ))}
         </ul>
@@ -283,7 +297,7 @@ function Curricula() {
         <p className="muted">Courses, prerequisites and graduation requirements. Cycles, unknown courses and overlapping entry years are rejected.</p>
         {message && <div className="success">{message}</div>}
         {error && <div className="alert">{error}</div>}
-        <textarea rows={14} value={json} onChange={(e) => setJson(e.target.value)} style={{ fontFamily: "monospace", fontSize: 13 }} />
+        <textarea aria-label="Curriculum JSON" rows={14} value={json} onChange={(e) => setJson(e.target.value)} style={{ fontFamily: "monospace", fontSize: 13 }} />
         <button className="btn">{editing ? "Validate and save changes" : "Validate and save"}</button>
         {editing && <button type="button" className="small-btn" style={{ marginTop: 8 }} onClick={cancelEdit}>Cancel editing</button>}
       </form>
@@ -320,7 +334,7 @@ function Events() {
     e.preventDefault();
     setErrors({});
     try {
-      await api("/api/admin/events", { method: "POST", body: JSON.stringify(form) });
+      await api("/api/admin/events" + (form.event_id ? "/" + form.event_id : ""), { method: form.event_id ? "PUT" : "POST", body: JSON.stringify(form) });
       setForm(empty);
       load();
     } catch (err) {
@@ -339,16 +353,16 @@ function Events() {
   return (
     <div className="grid2" style={{ gridTemplateColumns: "1fr 1.6fr" }}>
       <form className="box" onSubmit={add}>
-        <h2>Add academic event</h2>
-        <label>Title</label><input name="title" value={form.title} onChange={ch} />
+        <h2>{form.event_id ? "Edit" : "Add"} academic event</h2>
+        <label>Title</label><input aria-label="Title" name="title" value={form.title} onChange={ch} />
         {errors.title && <div className="field-error">{errors.title}</div>}
         <div className="row">
-          <div><label>Start</label><input type="date" name="start_date" value={form.start_date} onChange={ch} /></div>
-          <div><label>End</label><input type="date" name="end_date" value={form.end_date} onChange={ch} /></div>
+          <div><label>Start</label><input aria-label="Date" type="date" name="start_date" value={form.start_date} onChange={ch} /></div>
+          <div><label>End</label><input aria-label="Date" type="date" name="end_date" value={form.end_date} onChange={ch} /></div>
         </div>
         {(errors.start_date || errors.end_date) && <div className="field-error">{errors.start_date || errors.end_date}</div>}
-        <label>Link (optional)</label><input name="link" value={form.link} onChange={ch} />
-        <button className="btn">Save event</button>
+        <label>Link (optional)</label><input aria-label="Link" name="link" value={form.link} onChange={ch} />{errors.link && <div role="alert">{errors.link}</div>}
+        <button className="btn">Save event</button>{form.event_id && <button type="button" onClick={() => setForm(empty)}>Cancel</button>}
       </form>
       <div className="box">
         <h2>Events</h2>
@@ -356,7 +370,7 @@ function Events() {
           {list.map((e) => (
             <li key={e.event_id}>
               <span>{e.title}<div className="muted">{e.start_date} – {e.end_date}</div></span>
-              <button className="link-btn" onClick={() => remove(e.event_id)}>Delete</button>
+              <button className="link-btn" onClick={() => { setForm({...e, link:e.link || ""}); document.querySelector('input[name="title"]').focus(); }}>Edit</button><button className="link-btn" onClick={() => remove(e.event_id)}>Delete</button>
             </li>
           ))}
         </ul>

@@ -6,6 +6,8 @@ from app.models import Department, User
 from app.security import hash_password
 
 DEPARTMENTS = [
+    ("YAP", "AI and Data Engineering"),
+    ("SIB", "Cyber Security Engineering"),
     ("ISE", "Information Systems Engineering"),
     ("BLG", "Computer Engineering"),
     ("EHB", "Electronics and Communication Engineering"),

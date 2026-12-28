@@ -40,9 +40,20 @@ def dashboard(user: User = Depends(require_student), db: Session = Depends(get_d
             db.rollback()
             progress_error = "Your progress could not be loaded. Please try again."
 
-    today = date.today()
-    events = db.scalars(select(AcademicEvent).where(AcademicEvent.end_date >= today).order_by(AcademicEvent.start_date)).all()
+    widget_errors = []
 
+    def widget(name, fetch):
+        try:
+            with db.begin_nested():
+                return fetch()
+        except Exception:
+            widget_errors.append(name)
+            return []
+
+    today = date.today()
+    events = widget("events", lambda: db.scalars(select(AcademicEvent).where(AcademicEvent.end_date >= today).order_by(AcademicEvent.start_date)).all())
+    saved = widget("saved_items", lambda: [item_out(i) for i in user_items(db, user)])
+    recent = widget("recent_conversations", lambda: list_conversations(db, user, 5))
     return {
         "display_name": user.display_name,
         "profile_complete": bool(profile and profile.department_id and profile.entry_year),
@@ -52,11 +63,12 @@ def dashboard(user: User = Depends(require_student), db: Session = Depends(get_d
         "progress_error": progress_error,
         "events": [
             {"event_id": e.event_id, "title": e.title, "start_date": e.start_date.isoformat(), "end_date": e.end_date.isoformat(), "link": e.link}
-            for e in events[:5]
+            for e in events
         ],
-        "saved_items": [item_out(i) for i in user_items(db, user, 5)],
+        "widget_errors": widget_errors,
+        "saved_items": saved,
         "recent_conversations": [
             {"conversation_id": c.conversation_id, "title": c.title, "last_activity": c.last_activity.isoformat()}
-            for c in list_conversations(db, user, 5)
+            for c in recent
         ],
     }

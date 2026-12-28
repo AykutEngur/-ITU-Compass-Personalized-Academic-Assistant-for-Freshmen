@@ -36,8 +36,9 @@ class Scenario(BaseModel):
 @router.get("/planner/courses")
 def curriculum_courses(user: User = Depends(require_student), db: Session = Depends(get_db)):
     profile, courses, rules, requirements = student_curriculum(db, user)
+    grades = student_grades(db, profile)
     return [
-        {"course_code": c.course_code, "name": c.name, "credits": c.credits, "category": c.category, "semester": c.semester}
+        {"grade": grades.get(c.course_code), "course_code": c.course_code, "name": c.name, "credits": c.credits, "category": c.category, "semester": c.semester}
         for c in sorted(courses, key=lambda c: ((c.semester or 99), c.course_code))
     ]
 

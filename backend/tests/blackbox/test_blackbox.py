@@ -242,7 +242,7 @@ def test_upload(client, change, filename, status, field):
 def test_bb_54_faculty_profile_url(client):
     token = admin_token(client)
     profile = {"name": "Black Box Person (sample)", "title": "Dr.", "department_code": "ISE",
-               "research_areas": "medieval manuscripts", "last_verified_at": "2026-12-01"}
+               "research_areas": "medieval manuscripts", "publications": ["Research on medieval manuscripts"], "last_verified_at": "2026-12-01"}
     r = client.post("/api/admin/faculty", headers=auth(token), json={**profile, "official_url": "https://example.edu/bb-person"})
     assert r.status_code == 201
     assert client.delete(f"/api/admin/faculty/{r.json()['faculty_id']}", headers=auth(token)).status_code == 204

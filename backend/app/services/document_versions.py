@@ -4,6 +4,10 @@ from app.models_docs import SourceDocument
 
 
 def same_document(a, b):
+    if getattr(a, "applicability_scope", None) != getattr(b, "applicability_scope", None):
+        return False
+    if {d.department_id for d in getattr(a, "departments", ())} != {d.department_id for d in getattr(b, "departments", ())}:
+        return False
     return a.title.strip().lower() == b.title.strip().lower() and a.document_type == b.document_type
 
 

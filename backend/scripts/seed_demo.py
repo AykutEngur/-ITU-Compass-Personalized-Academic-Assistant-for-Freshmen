@@ -98,8 +98,12 @@ def demo_student(db, email, name):
 
 
 def seed_students(db):
-    can = demo_student(db, "can@demo.itucompass.dev", "Can Demir")
     demo_student(db, "elif@demo.itucompass.dev", "Elif Yilmaz")
+    seed_transcript(db, "can@demo.itucompass.dev", "Can Demir")
+
+
+def seed_transcript(db, email, name):
+    can = demo_student(db, email, name)
     profile = can.profile
     if profile.department_id is not None:
         return
@@ -118,14 +122,16 @@ def seed_students(db):
 
 
 def run():
-    Base.metadata.create_all(bind=engine)
+    if engine.dialect.name == "sqlite":
+        Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
         seed_base(db)
         admin = db.scalar(select(User).where(User.role == "ADMIN"))
         seed_curricula(db)
-        seed_documents(db, admin)
-        seed_faculty(db)
+        if os.environ.get("COMPASS_FIXTURES") == "1":
+            seed_documents(db, admin)
+            seed_faculty(db)
         seed_events(db)
         seed_students(db)
     finally:

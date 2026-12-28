@@ -11,7 +11,7 @@ This file explains how to run the tests of the Test Specification and which outp
 | Black box tests | BB-01 to BB-56 | `backend/tests/blackbox/test_blackbox.py` |
 | Security tests | SEC-01 to SEC-09 | `backend/tests/additional/test_security.py` |
 | Performance, load and stress tests | PERF-01 to PERF-03, LOAD-01, STRESS-01 | `backend/scripts/load_test.py` |
-| Retrieval evaluation | 10 answerable and 3 out-of-scope questions | `backend/eval/evaluate.py` |
+| Retrieval evaluation | 15 answerable and 5 out-of-scope questions | `backend/eval/evaluate.py` |
 
 Unit test functions start with their ID (`test_unit_07_...`). Black box cases use the ID as the pytest parameter (`test_register[BB-07]`), or have it in the function name (`test_bb_11_...`). The mapping of IT IDs to test functions is in Section 2.1 of the Test Specification.
 
@@ -31,13 +31,15 @@ Keep `pytest-output.txt` (pass/fail of every test and the coverage table) and `t
 
 ```bash
 cd backend
-rm -f itu_compass.db && python -m scripts.seed_demo     # fresh demo data
+python -m scripts.seed_demo  # use an isolated empty database
+python -m scripts.import_official
+python -m scripts.seed_load
 uvicorn app.main:app --port 8000                        # leave this running
 # in a second terminal:
 python -m scripts.load_test --all --out load-results.json > load-output.txt
 ```
 
-`--all` runs PERF-01 (1 user), PERF-02 (the 13 evaluation questions, local answers), LOAD-01 (10 users) and STRESS-01 (50 users). For PERF-03 start the server with `LLM_API_URL`, `LLM_API_KEY`, `EMBEDDING_API_URL` and `EMBEDDING_API_KEY` set and run `python -m scripts.load_test --chat --llm`.
+`--all` runs PERF-01 (1 user), PERF-02 (20 questions, service fallback without a model), LOAD-01 (10 users) and STRESS-01 (50 users). For PERF-03 start the server with `LLM_API_URL`, `LLM_API_KEY`, `EMBEDDING_API_URL` and `EMBEDDING_API_KEY` set and run `python -m scripts.load_test --chat --llm`.
 
 Write down the machine (CPU, RAM, operating system) and the database used, because the latency depends on them.
 
@@ -45,7 +47,7 @@ Write down the machine (CPU, RAM, operating system) and the database used, becau
 
 ```bash
 cd backend
-python -m scripts.seed_demo && python eval/evaluate.py > eval-output.txt
+python -m scripts.seed_demo && python -m scripts.import_official && python eval/evaluate.py > eval-output.txt
 ```
 
 ## What to keep for the report

@@ -1,6 +1,6 @@
 import re
 
-GRADE_POINTS = {"AA": 4.0, "BA": 3.5, "BB": 3.0, "CB": 2.5, "CC": 2.0, "DC": 1.5, "DD": 1.0, "FF": 0.0, "VF": 0.0}
+GRADE_POINTS = {"BA+": 3.75, "BB+": 3.25, "CB+": 2.75, "CC+": 2.25, "DC+": 1.75, "DD+": 1.25, "AA": 4.0, "BA": 3.5, "BB": 3.0, "CB": 2.5, "CC": 2.0, "DC": 1.5, "DD": 1.0, "FF": 0.0, "VF": 0.0}
 FAILING = {"FF", "VF"}
 SEASONS = {"Spring": 0, "Summer": 1, "Fall": 2}
 

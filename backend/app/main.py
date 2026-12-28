@@ -13,7 +13,8 @@ from app.routers import (
 )
 from app.seed import run as run_seed
 
-Base.metadata.create_all(bind=engine)
+if engine.dialect.name == "sqlite":
+    Base.metadata.create_all(bind=engine)
 run_seed()
 
 app = FastAPI(title="ITU Compass API")
@@ -50,4 +51,7 @@ def health():
             connection.execute(text("SELECT 1"))
     except Exception:
         return JSONResponse(status_code=503, content={"status": "unhealthy", "api": "ok", "database": "unavailable"})
-    return {"status": "ok", "api": "ok", "database": "ok"}
+    result = {"status": "ok", "api": "ok", "database": "ok"}
+    if os.getenv("RELEASE_SHA"):
+        result["revision"] = os.environ["RELEASE_SHA"]
+    return result

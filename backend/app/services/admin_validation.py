@@ -1,3 +1,4 @@
+from app.services.provenance import official_url
 from datetime import date
 from sqlalchemy import select
 
@@ -18,8 +19,8 @@ def validate_document_form(db, form, file_bytes, filename):
         if not (form.get(field) or "").strip():
             errors[field] = "This field is required"
 
-    if form.get("official_url") and not form["official_url"].startswith("http"):
-        errors["official_url"] = "Enter the official link starting with http"
+    if form.get("official_url") and not official_url(form["official_url"]):
+        errors["official_url"] = "Enter an HTTPS link to an ITU source"
 
     if form.get("document_type") not in DOCUMENT_TYPES:
         errors["document_type"] = "Choose a document type"
@@ -71,4 +72,6 @@ def validate_event(data):
     except ValueError:
         errors["start_date"] = "Use the format YYYY-MM-DD"
         start = end = None
+    if data.get("link") and not official_url(data["link"]):
+        errors["link"] = "Use an HTTPS link to an ITU source"
     return errors, start, end

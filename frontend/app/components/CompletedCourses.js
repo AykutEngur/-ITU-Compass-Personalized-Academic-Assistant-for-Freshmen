@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/api";
 
-const GRADES = ["AA", "BA", "BB", "CB", "CC", "DC", "DD", "FF", "VF"];
+const GRADES = ["AA", "BA+", "BA", "BB+", "BB", "CB+", "CB", "CC+", "CC", "DC+", "DC", "DD+", "DD", "FF", "VF"];
 
 function semesters() {
   const year = new Date().getFullYear();
@@ -70,21 +70,21 @@ export default function CompletedCourses({ curriculumId }) {
       <form onSubmit={submit} className="row">
         <div style={{ flex: 3 }}>
           <label>Course</label>
-          <select value={form.course_code} onChange={(e) => setForm({ ...form, course_code: e.target.value })} className={error?.field === "course_code" ? "invalid" : ""}>
+          <select aria-label="Course code" value={form.course_code} onChange={(e) => setForm({ ...form, course_code: e.target.value })} className={error?.field === "course_code" ? "invalid" : ""}>
             <option value="">Choose a course</option>
             {courses.map((c) => <option key={c.course_code} value={c.course_code}>{c.course_code} – {c.name}</option>)}
           </select>
         </div>
         <div style={{ flex: 2 }}>
           <label>Semester</label>
-          <select value={form.semester} onChange={(e) => setForm({ ...form, semester: e.target.value })} className={error?.field === "semester" ? "invalid" : ""}>
+          <select aria-label="Semester" value={form.semester} onChange={(e) => setForm({ ...form, semester: e.target.value })} className={error?.field === "semester" ? "invalid" : ""}>
             <option value="">Semester</option>
             {semesters().map((s) => <option key={s}>{s}</option>)}
           </select>
         </div>
         <div style={{ flex: 1 }}>
           <label>Grade</label>
-          <select value={form.letter_grade} onChange={(e) => setForm({ ...form, letter_grade: e.target.value })} className={error?.field === "letter_grade" ? "invalid" : ""}>
+          <select aria-label="Letter grade" value={form.letter_grade} onChange={(e) => setForm({ ...form, letter_grade: e.target.value })} className={error?.field === "letter_grade" ? "invalid" : ""}>
             <option value="">Grade</option>
             {GRADES.map((g) => <option key={g}>{g}</option>)}
           </select>

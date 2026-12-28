@@ -37,5 +37,10 @@ def check_eligibility(graph, course_code, grades):
         "course_code": course_code,
         "already_passed": passed,
         "eligible": not passed and len(missing) == 0,
+        "satisfied": [
+            f"{p} (min {graph.edges[p, course_code]['min_grade']}, earned {grades[p]})"
+            for p in graph.predecessors(course_code)
+            if p in grades and grade_at_least(grades[p], graph.edges[p, course_code]["min_grade"])
+        ],
         "unmet_prerequisites": missing,
     }

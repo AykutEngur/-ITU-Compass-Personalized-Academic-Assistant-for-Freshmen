@@ -1,3 +1,5 @@
+import os
+import re
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -90,9 +92,8 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
     try:
         passages = search(db, question, profile.department_id, profile.entry_year)
     except EmbeddingError:
-        reply = add_message(db, conversation, "ASSISTANT", EMBED_NOTICE, "SERVICE_ERROR")
         db.commit()
-        return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
+        return not_stored_reply(conversation.conversation_id, EMBED_NOTICE, "SERVICE_ERROR")
 
     if not passages:
         reply = add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")
@@ -103,7 +104,13 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
         try:
             answer = ask_llm(question, passages, history, profile_summary(profile))
             used = cited_numbers(answer, len(passages))
-            if answer.strip().upper().startswith("INSUFFICIENT") or not used:
+            claims = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", answer) if s.strip()]
+            invalid = any(
+                not cited_numbers(claim, len(passages)) or
+                any(len(n) > 6 or int(n) not in used for n in re.findall(r"\[(\d+)\]", claim))
+                for claim in claims
+            )
+            if answer.strip().upper().startswith("INSUFFICIENT") or not used or invalid:
                 # An answer without a valid passage number is not treated as supported (FR-08, FR-09).
                 reply = add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")
             else:
@@ -111,9 +118,11 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
         except LlmUnavailable:
             # FR-22: service notice with links to the retrieved official sources.
             reply = add_message(db, conversation, "ASSISTANT", SERVICE_NOTICE, "SERVICE_ERROR", citations_for(passages))
-    else:
+    elif os.getenv("COMPASS_FIXTURES") == "1":
         used = [p for p in passages[:2] if p["score"] >= passages[0]["score"] * 0.8]
         reply = add_message(db, conversation, "ASSISTANT", extractive_answer(used), "SUPPORTED", citations_for(used))
+    else:
+        reply = add_message(db, conversation, "ASSISTANT", SERVICE_NOTICE, "SERVICE_ERROR", citations_for(passages))
 
     db.commit()
     return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}

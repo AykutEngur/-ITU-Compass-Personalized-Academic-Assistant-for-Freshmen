@@ -1,4 +1,5 @@
 import os
+from uuid import uuid4
 import shutil
 import sys
 import tempfile
@@ -8,6 +9,8 @@ TMP = tempfile.mkdtemp(prefix="itu_compass_test_")
 os.environ["DATABASE_URL"] = f"sqlite:///{TMP}/test.db"
 os.environ["JWT_SECRET"] = "test-secret-key-for-itu-compass-tests"
 os.environ["STORAGE_DIR"] = os.path.join(TMP, "storage")
+os.environ.pop("RELEASE_SHA", None)
+os.environ["COMPASS_FIXTURES"] = "1"
 os.environ["LLM_API_URL"] = ""
 os.environ["EMBEDDING_API_URL"] = ""
 
@@ -27,11 +30,9 @@ def client():
 
 @pytest.fixture
 def make_student(client):
-    counter = {"n": 0}
 
     def make(password="Secret123"):
-        counter["n"] += 1
-        email = f"student_{counter['n']}_{id(counter)}@test.com"
+        email = f"student_{uuid4().hex}@test.com"
         r = client.post("/api/auth/register", json={"display_name": "Test Student", "email": email, "password": password})
         assert r.status_code == 201
         login = client.post("/api/auth/login", json={"email": email, "password": password})

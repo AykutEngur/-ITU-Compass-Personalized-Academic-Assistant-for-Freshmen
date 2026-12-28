@@ -14,4 +14,8 @@ if not JWT_SECRET:
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@itucompass.dev")
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "Admin12345")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
+if DATABASE_URL.startswith("postgresql") and (not os.getenv("JWT_SECRET") or not ADMIN_PASSWORD):
+    raise RuntimeError("PostgreSQL requires JWT_SECRET and ADMIN_PASSWORD")
+if not ADMIN_PASSWORD:
+    ADMIN_PASSWORD = "Admin12345" if os.getenv("COMPASS_FIXTURES") == "1" else secrets.token_urlsafe(32)

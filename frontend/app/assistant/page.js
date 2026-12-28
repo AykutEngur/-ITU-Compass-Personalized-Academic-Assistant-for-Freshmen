@@ -2,6 +2,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { api } from "../../lib/api";
+import {pageLink} from "../../lib/links.mjs";
 import NavBar from "../components/NavBar";
 
 function Assistant() {
@@ -26,6 +27,9 @@ function Assistant() {
       setCurrent(id);
       setMessages(data.messages);
     } catch (e) {
+      setCurrent(null);
+      setMessages([]);
+      loadList();
       setError(e.detail);
     }
   }
@@ -48,8 +52,8 @@ function Assistant() {
 
   async function send(e) {
     e.preventDefault();
-    if (!question.trim()) {
-      setError("Please enter a question");
+    if (question.trim().length < 3) {
+      setError("Enter at least three characters.");
       return;
     }
     setError("");
@@ -59,7 +63,11 @@ function Assistant() {
     setQuestion("");
     try {
       const data = await api("/api/assistant/ask", { method: "POST", body: JSON.stringify({ question: text, conversation_id: current }) });
-      if (data.stored === false) {
+      if (data.stored === false && data.reply.evidence_status === "SERVICE_ERROR") {
+        await open(data.conversation_id);
+        setError(data.reply.content);
+        loadList();
+      } else if (data.stored === false) {
         // UC-04 A3: nothing was stored; the question stays in the input field.
         setMessages((m) => [...m.filter((x) => x.message_id !== "tmp"), { ...data.reply, message_id: "notice" }]);
         setQuestion(text);
@@ -104,7 +112,7 @@ function Assistant() {
             {conversations.length === 0 && <p className="muted">No conversations yet.</p>}
             {conversations.map((c) => (
               <button key={c.conversation_id} className={c.conversation_id === current ? "active" : ""} onClick={() => open(c.conversation_id)}>
-                {c.title}
+                {c.title} <small>{new Date(c.last_activity).toLocaleDateString()}</small>
               </button>
             ))}
           </div>
@@ -112,7 +120,7 @@ function Assistant() {
             <h2>Academic assistant</h2>
             <div className="messages">
               {messages.length === 0 && (
-                <p className="muted">Ask about regulations, the academic calendar or your department's directives. Answers come only from official documents that apply to you.</p>
+                <p className="muted">Ask about regulations, the academic calendar or your department's directives. Only indexed ITU documents can be used. Try “Staj yapabilmek için kaç kredi gerekli?”</p>
               )}
               {messages.map((m, i) => (
                 <div key={m.message_id + "-" + i} className={"msg " + (m.sender === "STUDENT" ? "student" : "assistant")}>
@@ -121,11 +129,11 @@ function Assistant() {
                   {m.sender === "ASSISTANT" && m.citations?.length > 0 && (
                     <div className="citations">
                       <b>Sources</b>
-                      {m.citations.map((c) => (
-                        <a key={c.document_id} href={c.official_url} target="_blank" rel="noreferrer">
-                          [{(c.numbers || [c.number]).join(", ")}] {c.title} · {c.version} · page {c.pages.join(", ")}
+                      {m.citations.flatMap((c) => c.pages.map((page) => (
+                        <a key={c.document_id + "-" + page} href={pageLink(c.official_url, page)} target="_blank" rel="noreferrer">
+                          [{(c.numbers || [c.number]).join(", ")}] {c.title} · {c.version} · page {page}
                         </a>
-                      ))}
+                      )))}
                     </div>
                   )}
                   {m.sender === "ASSISTANT" && (
@@ -146,7 +154,7 @@ function Assistant() {
             {error && <div className="alert" style={{ marginTop: 10 }}>{error}</div>}
             <form onSubmit={send} className="row" style={{ marginTop: 12 }}>
               <div style={{ flex: 5 }}>
-                <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask an academic question..." maxLength={1000} />
+                <input aria-label="Academic question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask an academic question..." maxLength={1000} />
               </div>
               <div style={{ flex: 1 }}>
                 <button className="btn" style={{ marginTop: 0 }} disabled={loading}>Send</button>

@@ -1,3 +1,4 @@
+from app.services.provenance import official_url
 import re
 from datetime import date
 
@@ -38,6 +39,8 @@ def normalize_publications(value):
     for pub in value or []:
         if isinstance(pub, str):
             pub = {"title": pub}
+        if not isinstance(pub, dict):
+            raise FacultyDataError("Each publication needs a title")
         title = " ".join(str(pub.get("title", "")).split())
         if title:
             result.append({"title": title, "year": pub.get("year"), "type": pub.get("type", "publication")})
@@ -61,11 +64,13 @@ def normalize_profile(raw):
     if not name:
         raise FacultyDataError("Name is required")
     url = (raw.get("official_url") or "").strip()
-    if not url.startswith("http"):
+    if not official_url(url):
         raise FacultyDataError(f"{name}: an official source URL is required")
     areas = normalize_terms(raw.get("research_areas"))
     if not areas:
         raise FacultyDataError(f"{name}: at least one research area is required")
+    if not normalize_title(raw.get("title")) or not normalize_publications(raw.get("publications")):
+        raise FacultyDataError("Title and at least one publication or project are required")
     return {
         "name": name,
         "title": normalize_title(raw.get("title")),

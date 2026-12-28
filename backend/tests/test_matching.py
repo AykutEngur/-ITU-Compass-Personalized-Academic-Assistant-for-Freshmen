@@ -29,7 +29,7 @@ def test_new_faculty_appears_in_matching(client):
     admin = admin_token(client)
     r = client.post("/api/admin/faculty", headers=auth(admin), json={
         "name": "Test Person (sample)", "title": "prof dr", "department_code": "ise",
-        "research_areas": "quantum computing; cryptography", "official_url": "https://example.edu/test-person",
+        "research_areas": "quantum computing; cryptography", "publications": ["Research on quantum computing; cryptography"], "official_url": "https://example.edu/test-person",
         "last_verified_at": "05.12.2026"})
     assert r.status_code == 201
     assert r.json()["title"] == "Prof. Dr." and r.json()["department_code"] == "ISE"

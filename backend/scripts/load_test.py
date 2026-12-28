@@ -35,17 +35,17 @@ def percentile(values, p):
     return ordered[max(0, math.ceil(p / 100 * len(ordered)) - 1)]
 
 
-def login(client):
-    r = client.post("/api/auth/login", json={"email": CAN[0], "password": CAN[1]})
+def login(client, email=CAN[0]):
+    r = client.post("/api/auth/login", json={"email": email, "password": CAN[1]})
     r.raise_for_status()
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
 
-def user_session(base_url, rounds):
+def user_session(base_url, rounds, email):
     """One simulated user: log in, then repeat the routine requests. Returns (latency ms, status) pairs."""
     results = []
     with httpx.Client(base_url=base_url, timeout=30) as client:
-        headers = login(client)
+        headers = login(client, email)
         for _ in range(rounds):
             for path in ROUTINE:
                 start = time.perf_counter()
@@ -84,7 +84,8 @@ def summarize(test_id, results, seconds, criterion_ms, percentile_name="p95"):
 def run_users(base_url, test_id, users, rounds, criterion_ms):
     start = time.perf_counter()
     with ThreadPoolExecutor(max_workers=users) as pool:
-        sessions = list(pool.map(lambda _: user_session(base_url, rounds), range(users)))
+        sessions = list(pool.map(lambda i: user_session(base_url, rounds,
+            f"load{i}@demo.itucompass.dev" if test_id == "LOAD-01" else CAN[0]), range(users)))
     seconds = time.perf_counter() - start
     return summarize(test_id, [r for s in sessions for r in s], seconds, criterion_ms)
 
@@ -99,7 +100,10 @@ def run_chat(base_url, test_id):
         for question in questions:
             start = time.perf_counter()
             try:
-                status = client.post("/api/assistant/ask", headers=headers, json={"question": question}).status_code
+                response = client.post("/api/assistant/ask", headers=headers, json={"question": question})
+                status = response.status_code
+                if test_id == "PERF-03" and status == 200 and response.json()["reply"]["evidence_status"] == "SERVICE_ERROR":
+                    status = 503
             except httpx.HTTPError:
                 status = 0
             results.append(((time.perf_counter() - start) * 1000, status))

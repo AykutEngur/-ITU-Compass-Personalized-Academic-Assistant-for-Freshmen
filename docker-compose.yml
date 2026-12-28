@@ -3,7 +3,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
       POSTGRES_DB: itu_compass
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -15,10 +15,12 @@ services:
   backend:
     build: ./backend
     environment:
-      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/itu_compass
-      JWT_SECRET: ${JWT_SECRET:-change-this-secret-before-deploying-1234567}
+      DATABASE_URL: postgresql+psycopg2://postgres:${POSTGRES_PASSWORD:?required}@db:5432/itu_compass
+      JWT_SECRET: ${JWT_SECRET:?required}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?required}
+      RELEASE_SHA: ${RELEASE_SHA:-}
       STORAGE_DIR: /data/storage
-      CORS_ORIGINS: http://localhost:3000
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
       LLM_API_URL: ${LLM_API_URL:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
     volumes:
@@ -33,7 +35,7 @@ services:
     build:
       context: ./frontend
       args:
-        NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     ports:
       - "3000:3000"
     depends_on:

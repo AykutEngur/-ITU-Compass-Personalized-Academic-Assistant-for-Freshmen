@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api } from "../../lib/api";
+import {openLink} from "../../lib/links.mjs";
 import NavBar from "../components/NavBar";
 
 const TYPE_LABEL = { ANSWER: "Answer", COURSE_PLAN: "Course plan", SCENARIO: "What-if", FACULTY_MATCH: "Faculty match" };
@@ -10,6 +11,7 @@ export default function Dashboard() {
   const [error, setError] = useState("");
 
   function load() {
+    setError("");
     api("/api/dashboard").then(setData).catch((e) => setError(e.detail));
   }
 
@@ -21,12 +23,6 @@ export default function Dashboard() {
     load();
   }
 
-  function openLink(item) {
-    if (item.item_type === "ANSWER" && item.data.conversation_id) return `/assistant?c=${item.data.conversation_id}`;
-    if (item.item_type === "FACULTY_MATCH" && item.data.official_url) return item.data.official_url;
-    if (item.item_type === "COURSE_PLAN" || item.item_type === "SCENARIO") return "/planner";
-    return null;
-  }
 
   return (
     <>
@@ -57,7 +53,7 @@ export default function Dashboard() {
               </div>
               <div className="box">
                 <h2>Upcoming academic events</h2>
-                {data.events.length === 0 && <p className="muted">No upcoming events.</p>}
+                {data.widget_errors?.includes("events") ? <div role="alert">Could not load this section. <button onClick={load}>Retry</button></div> : data.events.length === 0 && <p className="muted">No upcoming events.</p>}
                 <ul className="list">
                   {data.events.map((e) => (
                     <li key={e.event_id}>
@@ -69,7 +65,7 @@ export default function Dashboard() {
               </div>
               <div className="box">
                 <h2>Recent conversations</h2>
-                {data.recent_conversations.length === 0 && <p className="muted">No conversations yet. <a href="/assistant">Ask a question</a></p>}
+                {data.widget_errors?.includes("recent_conversations") ? <div role="alert">Could not load this section. <button onClick={load}>Retry</button></div> : data.recent_conversations.length === 0 && <p className="muted">No conversations yet. <a href="/assistant">Ask a question</a></p>}
                 <ul className="list">
                   {data.recent_conversations.map((c) => (
                     <li key={c.conversation_id}><a href={`/assistant?c=${c.conversation_id}`}>{c.title}</a></li>
@@ -79,7 +75,7 @@ export default function Dashboard() {
             </div>
             <div className="box" style={{ marginTop: 18 }}>
               <h2>Saved items</h2>
-              {data.saved_items.length === 0 && <p className="muted">You have no saved items. You can save answers, course plans, what-if scenarios and faculty matches.</p>}
+              {data.widget_errors?.includes("saved_items") ? <div role="alert">Could not load this section. <button onClick={load}>Retry</button></div> : data.saved_items.length === 0 && <p className="muted">You have no saved items. You can save answers, course plans, what-if scenarios and faculty matches.</p>}
               <ul className="list">
                 {data.saved_items.map((s) => (
                   <li key={s.saved_item_id}>

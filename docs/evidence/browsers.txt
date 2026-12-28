@@ -1,0 +1,21 @@
+  ✓   3 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 1440 (4.3s)
+  ✓   2 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 375 (4.4s)
+  ✓   1 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 768 (4.4s)
+  ✓   6 [firefox] › e2e/acceptance.spec.js:14:37 › student flow 768 (5.2s)
+  ✓   5 [firefox] › e2e/acceptance.spec.js:14:37 › student flow 375 (5.2s)
+  -   8 [firefox] › e2e/acceptance.spec.js:54:1 › accessibility
+  ✓   4 [chromium] › e2e/acceptance.spec.js:54:1 › accessibility (6.5s)
+  ✓   7 [firefox] › e2e/acceptance.spec.js:14:37 › student flow 1440 (4.8s)
+  ✓   9 [webkit] › e2e/acceptance.spec.js:14:37 › student flow 768 (4.7s)
+  ✓  10 [webkit] › e2e/acceptance.spec.js:14:37 › student flow 375 (4.8s)
+  -  12 [webkit] › e2e/acceptance.spec.js:54:1 › accessibility
+  ✓  11 [webkit] › e2e/acceptance.spec.js:14:37 › student flow 1440 (4.3s)
+  2 skipped
+  10 passed (21.3s)
+
+Installed Google Chrome via CHROME_CHANNEL=chrome
+  ✓  3 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 1440 (5.8s)
+  ✓  1 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 375 (5.8s)
+  ✓  2 [chromium] › e2e/acceptance.spec.js:14:37 › student flow 768 (6.1s)
+  ✓  4 [chromium] › e2e/acceptance.spec.js:54:1 › accessibility (7.0s)
+  4 passed (17.3s)

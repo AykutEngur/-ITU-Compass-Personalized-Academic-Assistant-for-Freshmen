@@ -33,6 +33,7 @@ def document_out(d):
         "applicability_scope": d.applicability_scope,
         "departments": [dd.department.code for dd in d.departments],
         "status": d.status,
+        "indexed_pages": len({c.page_number for c in d.chunks}),
         "failure_reason": d.failure_reason,
         "chunks": len(d.chunks),
     }
@@ -97,7 +98,7 @@ async def upload_document(
     admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    file_bytes = await file.read() if file else b""
+    file_bytes = await file.read(20 * 1024 * 1024 + 1) if file else b""
     form = {
         "title": title, "document_type": document_type, "version": version, "publication_date": publication_date,
         "official_url": official_url, "entry_year_from": entry_year_from, "entry_year_to": entry_year_to,
@@ -166,12 +167,12 @@ def faculty_out(f):
     }
 
 
-def save_faculty(db, raw):
+def save_faculty(db, raw, existing=None):
     data = normalize_profile(raw)
     dept = db.scalar(select(Department).where(Department.code == data["department_code"]))
     if dept is None:
         raise FacultyDataError(f"Unknown department {data['department_code']}")
-    profile = FacultyProfile(
+    fields = dict(
         name=data["name"],
         title=data["title"],
         department_id=dept.department_id,
@@ -180,6 +181,9 @@ def save_faculty(db, raw):
         official_url=data["official_url"],
         last_verified_at=data["last_verified_at"],
     )
+    profile = existing if existing is not None else FacultyProfile()
+    for key, value in fields.items():
+        setattr(profile, key, value)
     db.add(profile)
     db.commit()
     db.refresh(profile)
@@ -197,6 +201,17 @@ def add_faculty(data: dict, admin: User = Depends(require_admin), db: Session = 
         return faculty_out(save_faculty(db, data))
     except FacultyDataError as e:
         raise HTTPException(status_code=422, detail=str(e))
+
+
+@router.put("/faculty/{faculty_id}")
+def edit_faculty(faculty_id: int, data: dict, admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    existing = db.get(FacultyProfile, faculty_id)
+    if existing is None:
+        raise HTTPException(404, "Faculty profile not found")
+    try:
+        return faculty_out(save_faculty(db, data, existing))
+    except FacultyDataError as e:
+        raise HTTPException(422, str(e))
 
 
 @router.delete("/faculty/{faculty_id}", status_code=204)
@@ -230,6 +245,20 @@ def add_event(data: EventIn, admin: User = Depends(require_admin), db: Session =
     db.add(event)
     db.commit()
     return {"event_id": event.event_id}
+
+
+@router.put("/events/{event_id}")
+def edit_event(event_id: int, data: EventIn, admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    event = db.get(AcademicEvent, event_id)
+    if event is None:
+        raise HTTPException(404, "Event not found")
+    errors, start, end = validate_event(data.model_dump())
+    if errors:
+        raise HTTPException(422, {"message": "Check the fields", "errors": errors})
+    event.title, event.start_date, event.end_date = data.title.strip(), start, end
+    event.link = data.link or None
+    db.commit()
+    return {"event_id": event_id}
 
 
 @router.delete("/events/{event_id}", status_code=204)
