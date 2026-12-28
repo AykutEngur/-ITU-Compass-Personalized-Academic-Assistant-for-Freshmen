@@ -453,8 +453,8 @@ EventIn ..> FacultyProfile
 
 ```mermaid
 sequenceDiagram
-actor Visitor
-Visitor->>Web: Register
+actor Student
+Student->>Web: Register
 Web->>API: Submit request
 API->>Service: Validate input and access
 alt Accepted
@@ -470,8 +470,8 @@ API-->>Web: Render result or guidance
 
 ```mermaid
 sequenceDiagram
-actor Visitor
-Visitor->>Web: Login
+actor User
+User->>Web: Login
 Web->>API: Submit request
 API->>Service: Validate input and access
 alt Accepted
