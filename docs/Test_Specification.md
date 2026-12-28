@@ -37,7 +37,7 @@ The [56 executable cases](../backend/tests/blackbox/test_blackbox.py) give each 
 1. SEC-01–09 plus owner checks cover access boundaries. The health fault test simulates a connection error and expects HTTP 503.
 2. Measure p95 for 10 distinct demo users doing 10 rounds of 7 routine reads. Target ≤2 seconds. For chat, measure p90 ≤15 seconds with the real service available. A service-error response fails the live-service run.
 3. Run separate stress tests only against an isolated demo. Record errors and latency at 50 sessions.
-4. UAT-01 requires five students to save a profile, ask an academic question and prepare a course plan without assistance. Record a pass only when all three tasks succeed unaided. At least four students must pass. Use [review records](evidence/review.csv). For UAT-02 check each answer against the actual PDF page or explicit refusal. For UAT-03 judge topic relevance, publication and non-availability notice.
+4. UAT-01 requires five students to save a profile, ask an academic question and prepare a course plan without assistance. Record a pass only when all three tasks succeed unaided. At least four students must pass. Use [review records](evidence/review.csv). For UAT-03 check each answer against the actual PDF page or explicit refusal. For UAT-04 judge topic relevance, publication and non-availability notice. UAT-02 is the browser, keyboard and real-phone walkthrough, UAT-05 the timed demo rehearsal and UAT-06 the independent setup; the IDs match the formal Test Specification.
 
 ## 4. Observed results
 
