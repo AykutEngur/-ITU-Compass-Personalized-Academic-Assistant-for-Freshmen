@@ -2,6 +2,16 @@
 
 ISE304 Software Engineering group project. A web app where ITU students ask questions answered from official documents with citations, plan courses with prerequisite checks and what-if scenarios, track graduation progress and find thesis supervisors.
 
+[![CI](https://github.com/AykutEngur/-ITU-Compass-Personalized-Academic-Assistant-for-Freshmen/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AykutEngur/-ITU-Compass-Personalized-Academic-Assistant-for-Freshmen/actions/workflows/ci.yml)
+
+## Live demo
+
+- Web app: https://itu-compass-web.onrender.com
+- API health check: https://itu-compass-api.onrender.com/api/health
+- API documentation (OpenAPI): https://itu-compass-api.onrender.com/docs
+
+The release runs on Render (free plan) and deploys every commit to `main` automatically; see [deployment](docs/Deployment.md). The services sleep after 15 minutes without requests, so the first page can take about a minute to load. The assistant uses a hosted model through Groq. Sample login: `can@demo.itucompass.dev` / `Demo12345` (sample data only).
+
 ## Local delivery
 
 Run **bash run-demo.sh** on macOS or Linux with Python 3.12, Node 22 and npm. Start Ollama with llama3.1:8b available for the model-assisted demo. First setup needs internet access. Use [the demonstration guide](docs/Demo.md) for credentials, the four-minute walkthrough and data boundaries.
