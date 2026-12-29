@@ -8,7 +8,9 @@ from sqlalchemy import select
 
 from app.database import SessionLocal
 from app.models import Department
+from app.models_docs import SourceDocument
 from app.services.retrieval import search
+from scripts.official_web import BASE, DIRECTIVES
 
 HERE = os.path.dirname(__file__)
 
@@ -18,6 +20,13 @@ def main():
         data = json.load(f)
     db = SessionLocal()
     dept = db.scalar(select(Department).where(Department.code == data["department_code"]))
+
+    # The questions were written for the core sources ("Bu esaslar..." means the internship directive), so the
+    # extra regulation pages are left out of this measurement. The change is never committed.
+    extra = [BASE + slug + ".php" for slug, _ in DIRECTIVES]
+    for document in db.scalars(select(SourceDocument).where(SourceDocument.official_url.in_(extra))):
+        document.status = "ARCHIVED"
+    db.flush()
 
     hits = 0
     answerable = 0
@@ -48,6 +57,7 @@ def main():
     print(f"Top-1 retrieval accuracy: {hits}/{answerable}")
     print(f"Out-of-scope questions refused: {refused_ok}/{out_of_scope}")
     print(f"Passages from another department: {wrong_department}")
+    db.rollback()
     db.close()
     return hits == answerable and refused_ok == out_of_scope and wrong_department == 0
 

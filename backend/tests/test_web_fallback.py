@@ -47,3 +47,8 @@ def test_web_search_is_only_for_openai(monkeypatch):
 def test_loose_articles_keeps_references_inside_the_article():
     rows = loose_articles("<p>MADDE 1 Amaç. MADDE 2 Bkz. MADDE 9 hükmü. MADDE 3 Son.</p>")
     assert [n for n, _ in rows] == [1, 2, 3] and "MADDE 9" in rows[1][1]
+
+
+def test_loose_articles_reads_the_dashed_style_too():
+    rows = loose_articles("<p>Madde 1- Amaç. Madde 2 - Bkz. Madde 9 hükmü. Madde 3- Son.</p>")
+    assert [n for n, _ in rows] == [1, 2, 3] and "Madde 9" in rows[1][1]

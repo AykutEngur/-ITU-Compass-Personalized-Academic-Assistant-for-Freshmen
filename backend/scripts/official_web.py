@@ -72,7 +72,8 @@ DIRECTIVES = [
 
 def loose_articles(source):
     """Split on MADDE 1, 2, 3...; a number out of sequence is a reference and stays in the current article."""
-    parts = re.split(r"\b(MADDE\s*\d+)\b", plain_text(source))
+    # Pages write either "MADDE 1" or "Madde 1-"; "Madde 9" without a dash is a reference.
+    parts = re.split(r"\b(MADDE\s*\d+\b|Madde\s*\d+(?=\s*[-–—]))", plain_text(source))
     result = []
     for heading, body in zip(parts[1::2], parts[2::2]):
         number = int(re.search(r"\d+", heading).group())
