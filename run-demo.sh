@@ -22,11 +22,11 @@ export DATABASE_URL="sqlite:///$ROOT/.demo/demo.db" STORAGE_DIR="$ROOT/.demo/sto
 export CORS_ORIGINS=http://localhost:3000 NEXT_PUBLIC_API_URL=http://localhost:8000
 export NEXT_TELEMETRY_DISABLED=1
 unset COMPASS_FIXTURES
-if curl -fsS --max-time 3 http://127.0.0.1:11434/api/tags 2>/dev/null | grep -q 'llama3.1:8b'; then
+if [ -z "${LLM_API_URL:-}" ] && curl -fsS --max-time 3 http://127.0.0.1:11434/api/tags 2>/dev/null | grep -q 'llama3.1:8b'; then
   export LLM_API_URL=http://127.0.0.1:11434/v1/chat/completions LLM_MODEL=llama3.1:8b LLM_TIMEOUT=13 TOP_K=1 LLM_STRUCTURED=1
   export LLM_API_KEY=""
   curl -fsS -d '{"model":"llama3.1:8b","keep_alive":"30m"}' http://127.0.0.1:11434/api/generate >/dev/null
-else
+elif [ -z "${LLM_API_URL:-}" ]; then
   echo "Local model unavailable. Without an external model, the assistant will show sources only."
 fi
 (cd frontend && npm ci && npm run build)

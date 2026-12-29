@@ -193,3 +193,24 @@ def test_degreeworks_credit_blocks():
         audit(" ".join(sample.replace("63 more", "64 more").split()))
     with pytest.raises(ValueError):
         parse_pdf(b"invalid")
+
+def test_calendar_questions_in_turkish_and_english(monkeypatch):
+    """'ne zaman' and English wording must not stop an indexed calendar entry from being found."""
+    from app.services import retrieval
+    import json
+    rows = ["02 Ocak 2027 — 17 Ocak 2027 Güz Yarıyılı Sonu Sınavları",
+            "01 Şubat 2027 Bahar Yarıyılı Başlangıcı",
+            "18 Ocak 2027 — 20 Ocak 2027 Güz Yarıyılı Bütünleme Sınavları"]
+    monkeypatch.delenv("COMPASS_FIXTURES")
+    doc = SimpleNamespace(document_id=1, document_type="CALENDAR", storage_path="test.sections.json",
+                          title="Takvim", official_url="https://www.sis.itu.edu.tr/calendar")
+    monkeypatch.setattr(retrieval, "applicable_documents", lambda *args: [doc])
+    chunks = [SimpleNamespace(document_id=1, content=r, embedding=json.dumps(v))
+              for r, v in zip(rows, retrieval.embed(rows))]
+    db = SimpleNamespace(scalars=lambda _: SimpleNamespace(all=lambda: chunks))
+    for question, row in [("Final sınavları ne zaman?", 0), ("Finaller hangi tarihte?", 0),
+                          ("When are the final exams?", 0), ("When does the spring semester start?", 1),
+                          ("Bütünleme sınavları ne zaman?", 2), ("When are the make-up exams?", 2)]:
+        found = retrieval.search(db, question, 1, 2024)
+        assert found and found[0]["chunk"].content == rows[row], question
+    assert retrieval.search(db, "When is the dormitory application?", 1, 2024) == []

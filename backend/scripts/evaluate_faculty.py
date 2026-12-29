@@ -14,7 +14,8 @@ TOPICS = {
 
 if __name__ == "__main__":
     with SessionLocal() as db:
-        profiles = [p for p in db.scalars(select(FacultyProfile)) if official_url(p.official_url)]
+        # Directory entries carry no publications; this check is about the curated profiles that do.
+        profiles = [p for p in db.scalars(select(FacultyProfile)) if official_url(p.official_url) and p.publications != "[]"]
         for topic, expected in TOPICS.items():
             results = match_faculty(profiles, topic)
             assert results and results[0]["name"] == expected, topic

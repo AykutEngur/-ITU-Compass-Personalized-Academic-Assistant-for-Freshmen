@@ -2,6 +2,7 @@
 import hashlib
 from scripts.official_web import import_regulations, import_calendar
 from scripts.official_academics import import_academics
+from scripts.import_faculty import import_faculty
 from pathlib import Path
 import sys
 import httpx
@@ -74,6 +75,7 @@ def run(path=None):
                     title="Prof. Dr." if slug == "sariel" else "Assoc. Prof. Dr.",
                     publications=[dict(title=title, year=year)], official_url=link,
                     last_verified_at="2026-12-28"))
+        import_faculty(db)
     if failed:
         sys.exit("Official import incomplete: " + ", ".join(failed))
 

@@ -36,7 +36,9 @@ export default function LoginPage() {
   return (
     <div className="center">
       <form className="card" onSubmit={handleSubmit}>
+        <div className="brand">ITU <span>Compass</span></div>
         <h1>Log in to ITU Compass</h1>
+        <p className="lead">Official answers with page references, course planning and graduation tracking.</p>
         {info && <div className="info">{info}</div>}
         {error && <div className="alert">{error}</div>}
         <label>E-mail</label>

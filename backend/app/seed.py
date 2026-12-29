@@ -15,6 +15,8 @@ DEPARTMENTS = [
     ("END", "Industrial Engineering"),
     ("MAK", "Mechanical Engineering"),
     ("INS", "Civil Engineering"),
+    ("FIZ", "Physics Engineering"),
+    ("MAT", "Mathematical Engineering"),
 ]
 
 

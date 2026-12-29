@@ -2,6 +2,7 @@ from app.services.provenance import official_url
 import json
 import re
 import os
+from datetime import date
 from app.services.embeddings import tokens, EmbeddingError
 from sqlalchemy import select, or_
 
@@ -36,6 +37,55 @@ def applicable_documents(db, department_id, entry_year):
     return result
 
 
+MONTHS = ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık"]
+
+# The indexed sources are Turkish. Without a multilingual embedding model, common English academic
+# terms are rewritten to the wording of those sources so that English questions can be matched.
+ENGLISH_TERMS = [
+    (r"final exam(?:ination)?s?|finals", "yarıyıl sonu sınavları"),
+    (r"make[- ]?up exam(?:ination)?s?", "bütünleme sınavları"),
+    (r"exam(?:ination)?s?", "sınavları"),
+    (r"(?:course )?registration|register", "ders kaydı"),
+    (r"course withdrawal|withdraw(?:al)?", "dersten çekilme"),
+    (r"spring", "bahar"),
+    (r"fall|autumn", "güz"),
+    (r"semester|term", "yarıyılı"),
+    (r"begins?|starts?", "başlangıcı"),
+    (r"internships?", "staj"),
+    (r"credits?", "kredi"),
+    (r"graduat(?:e|ion)", "mezuniyet"),
+]
+ENGLISH_DATE = r"\bwhen\b|\bwhat (?:date|day)\b|\bwhich (?:date|day)\b|\bdeadline\b|\bcalendar\b"
+TURKISH_DATE = r"ne zaman|hangi tarih|takvim|kaçında|hangi gün"
+# Words that only say "a date is wanted"; a calendar entry never contains them.
+DATE_WORDS = ("zaman", "tarih", "takvim", "kaçınd")
+
+
+def translate_query(normalized):
+    """Turkish search text for an English question; other questions are returned unchanged."""
+    if not re.search(r"\b(when|what|which|how|is|are|do|does|can|the)\b", normalized):
+        return normalized
+    hits = []
+    rest = normalized
+    for pattern, turkish in ENGLISH_TERMS:
+        pattern = r"\b(?:" + pattern + r")\b"
+        if re.search(pattern, rest):
+            hits.append(turkish)
+            rest = re.sub(pattern, " ", rest)
+    return " ".join(hits) if hits else normalized
+
+
+def latest_date(text):
+    found = []
+    for day, month, year in re.findall(r"(\d{1,2}) (\w+) (\d{4})", text.replace("İ", "i").lower()):
+        if month in MONTHS:
+            try:
+                found.append(date(int(year), MONTHS.index(month) + 1, int(day)))
+            except ValueError:
+                pass
+    return max(found) if found else None
+
+
 def search(db, question, department_id, entry_year, top_k=None, threshold=None):
     top_k = top_k or ai_config.TOP_K
     threshold = ai_config.RELEVANCE_THRESHOLD if threshold is None else threshold
@@ -47,6 +97,7 @@ def search(db, question, department_id, entry_year, top_k=None, threshold=None):
         if not any(re.search(r"\byurt\b", d.title.lower()) for d in docs.values()):
             return []
     query_vec = embed([question])[0]
+    calendar_query = re.search(TURKISH_DATE + "|" + ENGLISH_DATE, normalized)
     chunks = db.scalars(select(DocumentChunk).where(DocumentChunk.document_id.in_(list(docs.keys())))).all()
     scored = []
     # Exact terms prevent unrelated questions matching a hashed vector by collision.
@@ -64,9 +115,13 @@ def search(db, question, department_id, entry_year, top_k=None, threshold=None):
     def features(text):
         words = [stem(w) for w in tokens(text.replace("İ", "i")) if "_" not in w and w not in ignored]
         return set(words), set(zip(words, words[1:]))
-    words, pairs = features(question)
-    phrase = " ".join(w for w in re.findall(r"\w+", question.lower()) if w[:6] not in ignored)
-    calendar_query = re.search(r"ne zaman|hangi tarih|takvim|kaçında|hangi gün", normalized)
+    text = translate_query(normalized) if lexical else normalized
+    if text != normalized:
+        normalized = text + (" ne zaman" if calendar_query else "")
+    words, pairs = features(text)
+    phrase = " ".join(w for w in re.findall(r"\w+", text) if w[:6] not in ignored)
+    if calendar_query:
+        words = {w for w in words if not w.startswith(DATE_WORDS)}
     for chunk in chunks:
         doc = docs[chunk.document_id]
         calendar = doc.document_type == "CALENDAR" and doc.storage_path.endswith(".sections.json")
@@ -119,6 +174,10 @@ def search(db, question, department_id, entry_year, top_k=None, threshold=None):
                     score += 0.25
                 if "sınav" in words and "sonu sınavları" in chunk.content.lower() and "ilan" not in normalized:
                     score += 0.2
+                # Between otherwise equal entries, the one that has not passed yet is the useful one.
+                last = latest_date(chunk.content)
+                if last and last >= date.today():
+                    score += 0.05
             if "mezun" in words and doc.official_url.endswith("UOLP-yonetmelik.php") and chunk.page_number == 19:
                 score += 0.35
             if {"staj", "kredi"} <= words and re.search(r"\d+\s*kredi", chunk.content.lower()):

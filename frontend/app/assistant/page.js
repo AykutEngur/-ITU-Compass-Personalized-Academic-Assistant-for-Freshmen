@@ -3,7 +3,16 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { api } from "../../lib/api";
 import {pageLink} from "../../lib/links.mjs";
+import { formatDate } from "../../lib/dates.mjs";
 import NavBar from "../components/NavBar";
+
+const EXAMPLES = [
+  "Staj yapabilmek için kaç kredi gerekli?",
+  "Final sınavları ne zaman?",
+  "Mezun olmama kaç kredim kaldı?",
+  "Makine öğrenmesi çalışan hocalar kimler?",
+  "Ortalamam düşerse ne olur?",
+];
 
 function Assistant() {
   const params = useSearchParams();
@@ -14,6 +23,7 @@ function Assistant() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [savedIds, setSavedIds] = useState([]);
+  const [understood, setUnderstood] = useState({});
   const bottom = useRef(null);
 
   function loadList() {
@@ -41,7 +51,7 @@ function Assistant() {
   }, []);
 
   useEffect(() => {
-    bottom.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length) bottom.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages]);
 
   function newConversation() {
@@ -50,15 +60,16 @@ function Assistant() {
     setError("");
   }
 
-  async function send(e) {
-    e.preventDefault();
-    if (question.trim().length < 3) {
+  async function send(e, preset) {
+    e?.preventDefault();
+    const text = preset ?? question;
+    if (loading) return;
+    if (text.trim().length < 3) {
       setError("Enter at least three characters.");
       return;
     }
     setError("");
     setLoading(true);
-    const text = question;
     setMessages((m) => [...m, { message_id: "tmp", sender: "STUDENT", content: text, citations: [] }]);
     setQuestion("");
     try {
@@ -75,6 +86,7 @@ function Assistant() {
         const conv = await api(`/api/conversations/${data.conversation_id}`);
         setCurrent(data.conversation_id);
         setMessages(conv.messages);
+        if (data.understood_as) setUnderstood((u) => ({ ...u, [data.reply.message_id]: data.understood_as }));
         loadList();
       }
     } catch (err) {
@@ -112,28 +124,37 @@ function Assistant() {
             {conversations.length === 0 && <p className="muted">No conversations yet.</p>}
             {conversations.map((c) => (
               <button key={c.conversation_id} className={c.conversation_id === current ? "active" : ""} onClick={() => open(c.conversation_id)}>
-                {c.title} <small>{new Date(c.last_activity).toLocaleDateString()}</small>
+                {c.title} <small>{formatDate(c.last_activity)}</small>
               </button>
             ))}
           </div>
-          <div className="box">
-            <h2>Academic assistant</h2>
+          <div className="box chat-main">
+            <h2>Academic assistant <span className="ai-badge">✦ AI</span></h2>
             <p className="muted">Ask about internships, course rules and key dates. View the <a target="_blank" rel="noreferrer" href="https://www.sis.itu.edu.tr/TR/mevzuat/lisans-yonetmelik.php">undergraduate regulations</a> and <a target="_blank" rel="noreferrer" href="https://www.takvim.sis.itu.edu.tr/AkademikTakvim/TR/akademik-takvim/index.php?takvimadi=15">calendar</a>.</p>
             <div className="messages">
               {messages.length === 0 && (
-                <p className="muted">Ask about regulations, the academic calendar or your department's directives. Only indexed ITU documents can be used. Try “Staj yapabilmek için kaç kredi gerekli?”</p>
+                <div className="empty">
+                  <p className="muted">Ask in your own words, in Turkish or English. The AI works out what you mean, looks it up in ITU documents, your own record and the faculty directory, and cites what it used.</p>
+                  <div className="chips">
+                    {EXAMPLES.map((q) => <button key={q} type="button" className="chip" disabled={loading} onClick={() => send(null, q)}>{q}</button>)}
+                  </div>
+                </div>
               )}
               {messages.map((m, i) => (
                 <div key={m.message_id + "-" + i} className={"msg " + (m.sender === "STUDENT" ? "student" : "assistant")}>
+                  {understood[m.message_id] && <div className="understood">✦ Understood as: {understood[m.message_id]}</div>}
                   {m.content}
                   {m.evidence_status === "PROFILE_INCOMPLETE" && <> <a href="/profile">Open your profile</a></>}
                   {m.sender === "ASSISTANT" && m.citations?.length > 0 && (
                     <div className="citations">
                       <b>Sources</b>
-                      {m.citations.map(c => c.excerpts?.length ? <details key={c.document_id}>
+                      {m.citations.map(c => c.excerpts?.length && c.pages.length ? <details key={c.document_id}>
                         <summary>Check the original wording · {c.title}</summary>
                         {c.excerpts.map((x,i) => <blockquote key={i}>{c.location === "event" ? "Calendar" : (c.location || "page") + " " + x.page} · {x.text}</blockquote>)}
                       </details> : null)}
+                      {m.citations.filter((c) => !c.pages.length).map((c) => (
+                        <a key={c.document_id} href={c.official_url}>[{(c.numbers || [c.number]).join(", ")}] {c.title}</a>
+                      ))}
                       {m.citations.flatMap((c) => c.pages.map((page) => (
                         <a key={c.document_id + "-" + page} href={c.location && c.location !== "page" ? c.official_url : pageLink(c.official_url, page)} target="_blank" rel="noreferrer">
                           [{(c.numbers || [c.number]).join(", ")}] {c.title} · {c.version} · {c.location === "event" ? "Calendar" : (c.location || "page") + " " + page}
@@ -153,7 +174,7 @@ function Assistant() {
                   )}
                 </div>
               ))}
-              {loading && <div className="msg assistant">Searching official documents...</div>}
+              {loading && <div className="msg assistant thinking">✦ Reading your question and checking sources<span className="dots"><i /><i /><i /></span></div>}
               <div ref={bottom} />
             </div>
             {error && <div className="alert" style={{ marginTop: 10 }}>{error}</div>}

@@ -20,3 +20,10 @@ RELEVANCE_THRESHOLD = float(os.getenv("RELEVANCE_THRESHOLD") or ("0.60" if EMBED
 TOP_K = int((os.getenv("TOP_K") or "4"))
 CONTEXT_MESSAGES = int((os.getenv("CONTEXT_MESSAGES") or "6"))
 STORAGE_DIR = os.getenv("STORAGE_DIR", "./storage")
+
+
+def request_options(max_tokens):
+    """GPT-6 models reject max_tokens, and accept temperature 0 only with reasoning switched off."""
+    if LLM_MODEL.startswith("gpt-6"):
+        return {"max_completion_tokens": max_tokens, "temperature": 0, "reasoning_effort": "none"}
+    return {"max_tokens": max_tokens, "temperature": 0}

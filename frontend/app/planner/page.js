@@ -221,7 +221,7 @@ export default function Planner() {
           <div className="box" style={{ marginTop: 18 }}>
             <div className="row" style={{ justifyContent: "space-between" }}>
               <h2>Course guidance for next semester</h2>
-              <button className="small-btn" style={{ flex: 0 }} disabled={!plan.length} onClick={() => save("COURSE_PLAN", ("Plan: " + plan.join(", ")).slice(0,200), { codes: plan })}>Save plan</button>
+              <button className="small-btn" disabled={!plan.length} onClick={() => save("COURSE_PLAN", ("Plan: " + plan.join(", ")).slice(0,200), { codes: plan })}>Save plan</button>
             </div>
             <Guidance data={guidance} plan={plan} toggle={toggle} />
           </div>

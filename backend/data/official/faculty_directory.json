@@ -1,0 +1,1349 @@
+{
+ "verified_at": "2026-12-29",
+ "note": "Names and research areas as listed on the department pages named in source_url. Physics titles are not on the source_url page: they were taken from other ITU pages and search excerpts and should be checked; an empty title means none was found.",
+ "profiles": [
+  {
+   "name": "Özgür Akarsu",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "cosmology",
+    "general relativity",
+    "modified gravity",
+    "dark energy",
+    "inflation",
+    "astrophysics"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Tolga Birkandan",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "quantum field theory in curved spacetime",
+    "black holes",
+    "general relativity",
+    "generalized uncertainty principle"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Kerem Cankoçak",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "experimental particle physics",
+    "high energy physics",
+    "cern cms experiment"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Emre Onur Kahya",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "cosmology",
+    "quantum gravity",
+    "alternative gravity models",
+    "gravitational waves"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Hakan Karaağaç",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "thin films",
+    "solar cells",
+    "photovoltaics",
+    "gas sensors",
+    "nanostructure synthesis",
+    "optoelectronics",
+    "semiconductors"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Yakup Hundur",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "molecular dynamics",
+    "computational physics"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "F. Gülay Fırat Acar",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "atomic physics",
+    "optical properties of materials",
+    "mechanical properties",
+    "biocompatible materials"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Oğuzhan Gürlü",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "surface physics",
+    "scanning probe microscopy",
+    "graphene",
+    "2d materials",
+    "condensed matter physics",
+    "nanotechnology"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Yaşar Yılmaz",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "condensed matter physics",
+    "statistical physics",
+    "spectroscopy",
+    "polymer physics",
+    "gels",
+    "quantum dots"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Ali Gelir",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "condensed matter physics",
+    "materials physics",
+    "forensic physics",
+    "polymer composites",
+    "hydrogen fuel cells",
+    "supercapacitors",
+    "energy"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Hakan Özgür Özer",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "surface physics",
+    "nanomechanics",
+    "materials physics",
+    "condensed matter physics",
+    "nanotechnology"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Seda Aksoy Esinoğlu",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "magnetic materials",
+    "shape memory alloys",
+    "magnetocaloric materials",
+    "spintronics",
+    "neutron diffraction"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Mehmet Ramazanoğlu",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "condensed matter physics",
+    "neutron and x-ray scattering",
+    "quantum magnetism",
+    "multiferroics",
+    "liquid crystals"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Muammer Altan Çakır",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "particle physics",
+    "detector physics",
+    "cms data analysis",
+    "machine learning",
+    "deep learning",
+    "image processing",
+    "data science"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Kazım Yavuz Ekşi",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "neutron stars",
+    "astrophysics",
+    "x-ray sources",
+    "pulsars",
+    "high energy astrophysics"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Ömer Faruk Dayı",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "mathematical physics",
+    "hamiltonian quantization",
+    "chiral kinetic theory",
+    "topological systems"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Günay Başar",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "laser spectroscopy",
+    "raman spectroscopy",
+    "optical tweezers",
+    "atomic physics"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Gönül Eryürek",
+   "title": "Prof. Dr.",
+   "department_code": "FIZ",
+   "areas": [
+    "optics",
+    "lasers",
+    "led and oled",
+    "nonlinear optical materials",
+    "nanophosphors",
+    "optical sensors"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Sevim İşçi",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "clay polymer nanocomposites",
+    "drug delivery",
+    "biophysics",
+    "materials"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Zuhal Er",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "solar energy",
+    "risk analysis",
+    "marine pollution"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Şaziye Uğur",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "polymer films",
+    "composite films",
+    "optical and electrical conductivity"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Baki Altuncevahir",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "permanent magnets",
+    "shape memory alloys",
+    "magnetism"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Cem Servantie",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "soft matter",
+    "complex fluids",
+    "transport phenomena",
+    "droplet dynamics"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Ahmet Levent Subaşı",
+   "title": "",
+   "department_code": "FIZ",
+   "areas": [
+    "condensed matter physics",
+    "quantum gases"
+   ],
+   "source_url": "https://fizik.itu.edu.tr/en/research/research-areas"
+  },
+  {
+   "name": "Ahmet Duran",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "mathematical finance",
+    "mathematical modeling",
+    "numerical optimization",
+    "partial differential equations",
+    "machine learning",
+    "simulation"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Ahmet Kırış",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "numerical analysis",
+    "fractional differential equations",
+    "nonlinear wave propagation",
+    "continuum mechanics",
+    "image processing"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Atabey Kaygun",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "algebra",
+    "category theory",
+    "data analysis",
+    "statistical data science",
+    "optimization",
+    "machine learning",
+    "artificial intelligence"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Aybike Özer",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "general relativity",
+    "gravitation theories",
+    "gauge theories",
+    "string theory",
+    "quantum field theory"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Burhaneddin İzgi",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "mathematical finance",
+    "mathematical modeling",
+    "numerical optimization",
+    "stochastic differential equations",
+    "game theory"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Elif Canfes",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "riemannian geometry",
+    "submanifold theory",
+    "discrete and computational geometry",
+    "fractal geometry"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Ersin Özuğurlu",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "nonlinear differential equations",
+    "symmetries",
+    "integral equations"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Fatma Özdemir",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "differential geometry",
+    "weyl spaces",
+    "riemannian submersions",
+    "einstein field equations"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Füsun Zengin",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "riemannian geometry",
+    "submanifold theory",
+    "discrete and computational geometry",
+    "fractal geometry"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Gülçin Çivi Bilir",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "riemannian geometry",
+    "submanifold theory",
+    "discrete and computational geometry",
+    "fractal geometry"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Gülçin Mihriye Muslu",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "nonlinear differential equations",
+    "asymptotic methods",
+    "nonlinear optics",
+    "biomechanics",
+    "computational fluid dynamics",
+    "elasticity",
+    "soliton theory"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "İlkay Bakırtaş Akar",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "nonlinear differential equations",
+    "asymptotic methods",
+    "nonlinear optics",
+    "biomechanics",
+    "computational fluid dynamics"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Kamil Oruçoğlu",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "applied mathematics",
+    "functional analysis",
+    "fundamental solutions"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Muhammed Kurulay",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "mathematical modeling",
+    "dynamical systems",
+    "deep learning",
+    "neural networks"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Murat Sarı",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "artificial intelligence",
+    "machine learning",
+    "deep learning",
+    "neural networks",
+    "numerical methods",
+    "medical and economic modeling"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Nalan Antar",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "nonlinear differential equations",
+    "asymptotic methods",
+    "nonlinear optics",
+    "biomechanics",
+    "computational fluid dynamics"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Nurettin Cenk Turgay",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "riemannian geometry",
+    "submanifold theory",
+    "discrete and computational geometry",
+    "fractal geometry",
+    "nonlinear differential equations"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Samet Yücel Kadıoğlu",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "computational fluid dynamics",
+    "multiphysics",
+    "numerical analysis",
+    "nonlinear partial differential equations",
+    "deep learning"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Seher Melike Aydoğan",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "geometric function theory",
+    "complex analysis",
+    "approximation theory",
+    "fixed point theory"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Semra Ahmetolan",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "nonlinear differential equations",
+    "epidemic modeling"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Sezgin Altay Demirbağ",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "riemannian geometry",
+    "submanifold theory",
+    "discrete and computational geometry",
+    "fractal geometry"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Zerrin Şentürk",
+   "title": "Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "riemannian geometry",
+    "submanifold theory",
+    "discrete and computational geometry",
+    "fractal geometry"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Ali Demirci",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "asymptotic analysis",
+    "nonlinear partial differential equations",
+    "soliton theory",
+    "mathematical epidemiology",
+    "decision making"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Ayşegül Tepe",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "elasticity",
+    "nonlinear wave propagation",
+    "nonlinear optics",
+    "biomechanics",
+    "computational fluid dynamics"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Burcu Tunga",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "image processing",
+    "data science",
+    "machine learning",
+    "artificial intelligence",
+    "deep learning",
+    "biomedical"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Cihangir Özemir",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "nonlinear differential equations",
+    "symmetries"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Ergün Yaraneri",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "algebra",
+    "group theory",
+    "representation theory",
+    "category theory"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Güler Arsan",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "riemannian geometry",
+    "submanifold theory",
+    "discrete and computational geometry",
+    "fractal geometry"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Saadet Seher Özer",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "epidemic modeling",
+    "continuum mechanics",
+    "pattern formation",
+    "phase transitions"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Soner Aydınlık",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "numerical analysis",
+    "fractional differential equations",
+    "continuum mechanics",
+    "mathematical modeling"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Bahri Güldoğan",
+   "title": "Asst. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "statistics",
+    "bayesian statistics",
+    "biostatistics",
+    "multivariate statistics"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Burak Yıldıran Stodolsky",
+   "title": "Asst. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "combinatorics",
+    "graph theory",
+    "networks",
+    "np-complete problems"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "İrma Hacınlıyan",
+   "title": "Asst. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "nonlinear differential equations",
+    "asymptotic methods",
+    "nonlinear optics",
+    "biomechanics",
+    "computational fluid dynamics"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "İzzet Göksel",
+   "title": "Asst. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "numerical analysis",
+    "soliton theory",
+    "nonlinear optics",
+    "spectral methods"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Mehmet Ali Karaca",
+   "title": "Asst. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "nonlinear differential equations"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Nurhan Çolakoğlu",
+   "title": "Asst. Prof. Dr.",
+   "department_code": "MAT",
+   "areas": [
+    "functional analysis",
+    "operator theory"
+   ],
+   "source_url": "https://matmuh.itu.edu.tr/en/research_mat"
+  },
+  {
+   "name": "Ayşegül Abuşoğlu",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "atıktan enerji kazanımı",
+    "enerji",
+    "termodinamik",
+    "yenilenebilir enerji"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Özgen Akalın",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "otonom kara taşıtları",
+    "taşıt dinamiği",
+    "triboloji",
+    "titreşim sönümleme"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Erdinç Altuğ",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "akıllı sistemler",
+    "insansız hava araçları",
+    "mekatronik",
+    "otonom kara taşıtları",
+    "robotik"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Erkan Ayder",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "aerodinamik",
+    "akışkanlar mekaniği",
+    "turbomakinalar",
+    "hesaplamalı akışkanlar dinamiği"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Mustafa Bakkal",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "eklemeli imalat",
+    "imalat teknolojileri",
+    "kompozit malzemeler",
+    "talaşlı imalat"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Cemal Baykara",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "içten yanmalı motorlar",
+    "kompozit malzemeler",
+    "makine tasarımı"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Zeki Yağız Bayraktaroğlu",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "insan robot etkileşimi",
+    "kontrol teorisi",
+    "mekatronik",
+    "robotik"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Yakup Erhan Böke",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "enerji",
+    "hesaplamalı akışkanlar dinamiği",
+    "termodinamik",
+    "yakıtlar ve yanma"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Özgen Ümit Çolak Çakır",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "makina tasarımı",
+    "malzeme karakterizasyonu",
+    "nanokompozitler",
+    "nanomalzemeler"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Erdal Çelik",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "enerji depolama",
+    "hidrojen ve yakıt hücreleri",
+    "biyomalzemeler",
+    "sensör teknolojileri",
+    "nanoteknoloji",
+    "eklemeli imalat"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Mehmet Salih Dokuz",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "katı cisimlerin mekaniği",
+    "sürekli ortamlar mekaniği"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Tahsin Engin",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "akışkanlar mekaniği",
+    "turbomakinalar",
+    "titreşim sönümleme"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Haluk Erol",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "akustik",
+    "mekanik titreşimler",
+    "gürültü"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Hasan Güneş",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "aerodinamik",
+    "akışkanlar mekaniği",
+    "ısı ve kütle transferi",
+    "turbomakinalar"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Erkan Günpınar",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "bilgisayar destekli tasarım",
+    "eklemeli imalat",
+    "makina öğrenmesi",
+    "optimizasyon"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Cevat Erdem İmrak",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "bilgisayar destekli tasarım",
+    "konstrüksiyon",
+    "sonlu elemanlar",
+    "transport tekniği"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Levent Ali Kavurmacıoğlu",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "aerodinamik",
+    "turbomakinalar",
+    "enerji",
+    "optimizasyon"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Mesut Kırca",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "sonlu elemanlar",
+    "kırılma mekaniği",
+    "yorulma"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "İlker Murat Koç",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "sistem dinamiği ve kontrol",
+    "robotik",
+    "mekatronik",
+    "biyomekanik",
+    "akustik"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Hikmet Kocabaş",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "bilgisayar destekli tasarım",
+    "robotik",
+    "sonlu elemanlar"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Senem Kurşun",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "akıllı sistemler",
+    "sensör teknolojileri",
+    "giyilebilir teknolojiler",
+    "yapay zeka"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Vahit Mermertaş",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "mekanik titreşimler",
+    "makine dinamiği",
+    "sonlu elemanlar"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Adnan Midilli",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "hidrojen teknolojisi",
+    "yakıt hücreleri",
+    "enerji depolama",
+    "yenilenebilir enerji"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Ata Muğan",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "katı cisimler mekaniği",
+    "bilgisayar destekli tasarım",
+    "optimizasyon",
+    "mekatronik"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Seyhan Onbaşıoğlu",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "hesaplamalı akışkanlar dinamiği",
+    "ısı transferi",
+    "yenilenebilir enerji"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Mustafa Özdemir",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "ısı ve kütle transferi",
+    "ısıl sistemler",
+    "termodinamik"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "İlyas Bedii Özdemir",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "yakıtlar ve yanma",
+    "içten yanmalı motorlar",
+    "hidrojen",
+    "turbomakinalar"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Fahrettin Öztürk",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "eklemeli imalat",
+    "imalat teknolojileri",
+    "kompozit malzemeler"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Emrecan Söylemez",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "eklemeli imalat",
+    "kırılma mekaniği",
+    "mikro elektro mekanik sistemler",
+    "raylı taşıtlar"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Emin Sünbüloğlu",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "biyomekanik",
+    "malzeme karakterizasyonu",
+    "raylı taşıtlar",
+    "sonlu elemanlar"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Bayram Şahin",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "akışkanlar mekaniği",
+    "ısı transferi",
+    "termodinamik"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Levent Trabzon",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "mikro elektro mekanik sistemler",
+    "mems",
+    "nanoteknoloji",
+    "nanokompozitler"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Ekrem Tüfekci",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "katı cisimlerin mekaniği",
+    "kompozit malzemeler",
+    "mekanik titreşimler",
+    "nanoteknoloji"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Ersan Üstündağ",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "kompozit malzemeler",
+    "makina öğrenmesi",
+    "seramik malzemeler"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Murat Vural",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "eklemeli imalat",
+    "kaynak teknolojileri",
+    "malzeme tasarımı"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Şafak Yılmaz",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "imalat teknolojileri",
+    "kırılma mekaniği",
+    "plastik şekil verme"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Aliihsan Koca",
+   "title": "Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "enerji",
+    "ısı transferi",
+    "yenilenebilir enerji"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Merve Acer Kalafat",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "mekatronik",
+    "robotik",
+    "sensör teknolojileri"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Atakan Altınkaynak",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "sayısal yöntemler",
+    "gpu programlama",
+    "sonlu elemanlar",
+    "eklemeli imalat"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Hikmet Arslan",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "içten yanmalı motorlar",
+    "yakıtlar ve yanma"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Sertaç Çadırcı",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "akışkanlar mekaniği",
+    "hesaplamalı akışkanlar dinamiği"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Murat Çakan",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "enerji",
+    "turbomakinalar",
+    "yenilenebilir enerji"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Uğurcan Eroğlu",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "katı cisimlerin mekaniği",
+    "nanoteknoloji",
+    "sonlu elemanlar"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Turgut Gülmez",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "biyomalzemeler",
+    "eklemeli imalat",
+    "kompozit malzemeler"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Alaeddin Burak İrez",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "biyomekanik",
+    "eklemeli imalat",
+    "kırılma mekaniği",
+    "kompozit malzemeler"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Osman Akın Kutlar",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "içten yanmalı motorlar",
+    "yakıtlar ve yanma"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Sinem Öztürk",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "akustik ve titreşimler",
+    "makine dinamiği",
+    "gürültü"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Ersin Sayar",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "ısı transferi",
+    "termodinamik",
+    "mems"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Abdussamet Subaşı",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "makina öğrenmesi",
+    "yapay zeka",
+    "derin öğrenme",
+    "optimizasyon",
+    "hesaplamalı akışkanlar dinamiği"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Osman Taha Şen",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "akustik ve gürültü kontrolü",
+    "taşıt dinamiği",
+    "raylı taşıtlar"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Hacı Abdullah Taşdemir",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "triboloji",
+    "nanoteknoloji",
+    "makine tasarımı"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  },
+  {
+   "name": "Adil Yücel",
+   "title": "Assoc. Prof. Dr.",
+   "department_code": "MAK",
+   "areas": [
+    "bilgisayar destekli tasarım ve imalat",
+    "sonlu elemanlar",
+    "mekanik titreşimler",
+    "optimizasyon"
+   ],
+   "source_url": "https://mkn.itu.edu.tr/personel/akademik-kadro-test"
+  }
+ ]
+}

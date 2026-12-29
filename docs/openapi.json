@@ -1552,6 +1552,76 @@
         ]
       }
     },
+    "/api/supervisors/departments": {
+      "get": {
+        "tags": [
+          "supervisors"
+        ],
+        "summary": "Departments",
+        "operationId": "departments_api_supervisors_departments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/supervisors/directory/{code}": {
+      "get": {
+        "tags": [
+          "supervisors"
+        ],
+        "summary": "Directory",
+        "description": "Everyone listed for one department, so a student can browse without knowing the right keyword.",
+        "operationId": "directory_api_supervisors_directory__code__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/supervisors/match": {
       "post": {
         "tags": [

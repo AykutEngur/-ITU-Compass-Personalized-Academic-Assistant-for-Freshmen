@@ -2,6 +2,7 @@ import json
 import os
 import logging
 import re
+from datetime import date
 
 import httpx
 
@@ -16,8 +17,12 @@ class LlmUnavailable(Exception):
 
 SYSTEM_PROMPT = (
     "You are ITU Compass, an academic assistant for Istanbul Technical University students. "
-    "Answer ONLY with information from the numbered passages. End every sentence with its supporting passage number before punctuation, like [1]. "
-    "If the passages do not contain the answer, reply exactly: INSUFFICIENT. Write one short sentence in the language of the question. Put [1] or the relevant source number immediately before the final period. Never add a preamble."
+    "Answer ONLY with information from the numbered passages, but explain it in your own words: understand what "
+    "the student really means, combine passages, compare or count when useful, and say what it means for them. "
+    "Write in the language of the question, in a friendly and direct tone, usually 2 to 5 sentences; use a short "
+    "list when there are several items. End every paragraph and every list item with the number of its supporting "
+    "passage, like [1]. If the passages answer only part of the question, answer that part and say what is missing "
+    "in the same cited paragraph. If they contain nothing relevant, reply exactly: INSUFFICIENT."
 )
 
 
@@ -32,7 +37,7 @@ def build_messages(question, passages, history, profile_summary):
         messages.append({"role": "user" if m["sender"] == "STUDENT" else "assistant", "content": m["content"]})
     messages.append({
         "role": "user",
-        "content": f"Student: {profile_summary}\n\nPassages:\n{sources}\n\nQuestion: {question}",
+        "content": f"Today: {date.today().isoformat()}\nStudent: {profile_summary}\n\nPassages:\n{sources}\n\nQuestion: {question}",
     })
     return messages
 
@@ -74,7 +79,7 @@ def ask_llm(question, passages, history, profile_summary):
         res = httpx.post(
             ai_config.LLM_API_URL,
             headers={"Authorization": f"Bearer {ai_config.LLM_API_KEY}"} if ai_config.LLM_API_KEY else {},
-            json={**options, "model": ai_config.LLM_MODEL, "messages": messages, "max_tokens": 600, "temperature": 0},
+            json={**options, "model": ai_config.LLM_MODEL, "messages": messages, **ai_config.request_options(600)},
             timeout=ai_config.LLM_TIMEOUT,
         )
         if res.status_code == 429:

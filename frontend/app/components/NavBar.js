@@ -42,12 +42,13 @@ export default function NavBar() {
   return (
     <><nav className="nav">
       <div className="logo">ITU <span>Compass</span></div>
-      {links.map(([href, label]) => (
-        <a key={href} href={href} className={pathname === href ? "active" : ""}>{label}</a>
-      ))}
+      <div className="nav-links">
+        {links.map(([href, label]) => (
+          <a key={href} href={href} className={pathname === href ? "active" : ""} aria-current={pathname === href ? "page" : undefined}>{label}</a>
+        ))}
+      </div>
       <div className="right">
-        {user && <span>{user.display_name} · {user.role === "ADMIN" ? "Administrator" : "Student"}</span>}
-        <span>|</span>
+        {user && <span className="who">{user.display_name} · {user.role === "ADMIN" ? "Administrator" : "Student"}</span>}
         <button onClick={logout}>Log out</button>
       </div>
     </nav>

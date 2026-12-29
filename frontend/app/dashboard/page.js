@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/api";
 import {openLink} from "../../lib/links.mjs";
+import { formatRange } from "../../lib/dates.mjs";
 import NavBar from "../components/NavBar";
 
 const TYPE_LABEL = { ANSWER: "Answer", COURSE_PLAN: "Course plan", SCENARIO: "What-if", FACULTY_MATCH: "Faculty match" };
@@ -9,6 +10,7 @@ const TYPE_LABEL = { ANSWER: "Answer", COURSE_PLAN: "Course plan", SCENARIO: "Wh
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [allEvents, setAllEvents] = useState(false);
 
   function load() {
     setError("");
@@ -35,7 +37,7 @@ export default function Dashboard() {
             {!data.profile_complete && (
               <div className="info">Your profile is not complete yet. <a href="/profile">Complete your profile</a> to get personal answers and plans.</div>
             )}
-            <div className="grid3">
+            <div className="grid2">
               <div className="box">
                 <h2>Graduation progress</h2>
                 {data.progress_error ? (
@@ -55,13 +57,18 @@ export default function Dashboard() {
                 <h2>Upcoming academic events</h2>
                 {data.widget_errors?.includes("events") ? <div role="alert">Could not load this section. <button onClick={load}>Retry</button></div> : data.events.length === 0 && <p className="muted">No upcoming events.</p>}
                 <ul className="list">
-                  {data.events.map((e) => (
+                  {(allEvents ? data.events : data.events.slice(0, 5)).map((e) => (
                     <li key={e.event_id}>
                       <span>{e.link ? <a href={e.link} target="_blank" rel="noreferrer">{e.title}</a> : e.title}</span>
-                      <span className="muted">{e.start_date} – {e.end_date}</span>
+                      <span className="when">{formatRange(e.start_date, e.end_date)}</span>
                     </li>
                   ))}
                 </ul>
+                {data.events.length > 5 && (
+                  <button className="text-btn" onClick={() => setAllEvents(!allEvents)}>
+                    {allEvents ? "Show fewer" : `Show all ${data.events.length} events`}
+                  </button>
+                )}
               </div>
               <div className="box">
                 <h2>Recent conversations</h2>
@@ -72,8 +79,7 @@ export default function Dashboard() {
                   ))}
                 </ul>
               </div>
-            </div>
-            <div className="box" style={{ marginTop: 18 }}>
+              <div className="box">
               <h2>Saved items</h2>
               {data.widget_errors?.includes("saved_items") ? <div role="alert">Could not load this section. <button onClick={load}>Retry</button></div> : data.saved_items.length === 0 && <p className="muted">You have no saved items. You can save answers, course plans, what-if scenarios and faculty matches.</p>}
               <ul className="list">
@@ -87,6 +93,7 @@ export default function Dashboard() {
                   </li>
                 ))}
               </ul>
+              </div>
             </div>
           </>
         )}

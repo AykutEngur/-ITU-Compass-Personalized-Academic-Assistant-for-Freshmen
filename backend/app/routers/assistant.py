@@ -10,6 +10,7 @@ from app.models import User
 from app.services.conversations import get_own_conversation, start_conversation, add_message, message_out
 from app.services.context import build_context, profile_summary
 from app.services.retrieval import search
+from app.services.assistant_ai import understand, record_passage, faculty_passage
 from app.services.embeddings import EmbeddingError
 from app.services.llm import llm_enabled, ask_llm, extractive_answer, cited_numbers, LlmUnavailable
 
@@ -46,17 +47,42 @@ def citations_for(passages, only=None):
                 "title": doc.title,
                 "version": doc.version,
                 "official_url": doc.official_url,
-                "location": ("event" if doc.document_type == "CALENDAR" else "article")
-                    if getattr(doc,"storage_path","").endswith(".sections.json") else "page",
+                "location": p.get("location") or (("event" if doc.document_type == "CALENDAR" else "article")
+                    if getattr(doc,"storage_path","").endswith(".sections.json") else "page"),
                 "pages": [],
                 "excerpts": [],
                 "status": doc.status,
             }
         seen[key]["numbers"].append(i + 1)
         seen[key]["excerpts"].append({"page": p["chunk"].page_number, "text": p["chunk"].content})
-        if p["chunk"].page_number not in seen[key]["pages"]:
+        # Passages built from the app's own data have no page, so no citation row is stored for them.
+        if not p.get("location") and p["chunk"].page_number not in seen[key]["pages"]:
             seen[key]["pages"].append(p["chunk"].page_number)
     return list(seen.values())
+
+
+HELLO = ("Merhaba! Ben ITU Compass asistanıyım. Yönetmelik, akademik takvim ve staj kurallarını resmi "
+         "kaynaklarıyla cevaplar; kalan derslerini, alabileceğin dersleri ve ilgi alanına uyan hocaları söylerim. "
+         "İstediğin gibi, Türkçe veya İngilizce sorabilirsin.")
+
+
+def grounded(answer, count):
+    """Every paragraph or list item must end with a passage that was sent; a lead-in line ending in ':' may not."""
+    numbers = re.findall(r"\[(\d+)\]", answer)
+    if not numbers or any(len(n) > 6 or not 1 <= int(n) <= count for n in numbers):
+        return False
+    lines = [line.strip() for line in answer.split("\n") if line.strip()]
+    return all(re.search(r"\[\d+\][\s.!?\"')*]*$", line) or line.endswith(":") for line in lines)
+
+
+def merge(first, second, limit):
+    seen, result = set(), []
+    for passage in sorted(first + second, key=lambda p: -p["score"]):
+        key = (passage["document"].document_id, passage["chunk"].content)
+        if key not in seen:
+            seen.add(key)
+            result.append(passage)
+    return result[:limit]
 
 
 def not_stored_reply(conversation_id, content, status):
@@ -102,11 +128,25 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
         db.commit()
         return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
 
+    plan = understand(question, history) if llm_enabled() else {}
+    if plan.get("smalltalk"):
+        reply = add_message(db, conversation, "ASSISTANT", HELLO, "INFO")
+        db.commit()
+        return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
     try:
         passages = search(db, question, profile.department_id, profile.entry_year)
+        if plan.get("search"):
+            passages = merge(passages, search(db, plan["search"], profile.department_id, profile.entry_year), 6)
     except EmbeddingError:
         db.commit()
         return not_stored_reply(conversation.conversation_id, EMBED_NOTICE, "SERVICE_ERROR")
+
+    own = []
+    if plan.get("record"):
+        own.append(record_passage(db, user))
+    if plan.get("faculty"):
+        own.append(faculty_passage(db, f"{question} {plan.get('search') or ''}"))
+    passages = passages + [p for p in own if p]
 
     if not passages:
         reply = add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")
@@ -117,12 +157,7 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
         try:
             answer = ask_llm(question, passages, history, profile_summary(profile))
             used = cited_numbers(answer, len(passages))
-            claims = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", answer) if s.strip()]
-            invalid = any(
-                not cited_numbers(claim, len(passages)) or
-                any(len(n) > 6 or int(n) not in used for n in re.findall(r"\[(\d+)\]", claim))
-                for claim in claims
-            )
+            invalid = not grounded(answer, len(passages))
             if os.getenv("LLM_STRUCTURED") == "1" and len(used) == 1:
                 # The selected source text may itself contain multiple sentences.
                 suffix = f" [{used[0]}]"
@@ -142,4 +177,4 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
         reply = add_message(db, conversation, "ASSISTANT", SERVICE_NOTICE, "SERVICE_ERROR", citations_for(passages))
 
     db.commit()
-    return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
+    return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER, "understood_as": plan.get("search")}
