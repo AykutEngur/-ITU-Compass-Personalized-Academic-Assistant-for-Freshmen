@@ -134,7 +134,7 @@ function Assistant() {
             <div className="messages">
               {messages.length === 0 && (
                 <div className="empty">
-                  <p className="muted">Ask in your own words, in Turkish or English. The AI works out what you mean, looks it up in ITU documents, your own record and the faculty directory, and cites what it used.</p>
+                  <p className="muted">Ask in your own words, in Turkish or English. The AI works out what you mean, looks it up in ITU documents, your own record and the faculty directory, and searches ITU web sites when those have no answer. It cites what it used.</p>
                   <div className="chips">
                     {EXAMPLES.map((q) => <button key={q} type="button" className="chip" disabled={loading} onClick={() => send(null, q)}>{q}</button>)}
                   </div>
@@ -143,6 +143,7 @@ function Assistant() {
               {messages.map((m, i) => (
                 <div key={m.message_id + "-" + i} className={"msg " + (m.sender === "STUDENT" ? "student" : "assistant")}>
                   {understood[m.message_id] && <div className="understood">✦ Understood as: {understood[m.message_id]}</div>}
+                  {m.evidence_status === "WEB" && <div className="understood">🌐 Not in the indexed documents: found by searching ITU web sites. Check the linked page.</div>}
                   {m.content}
                   {m.evidence_status === "PROFILE_INCOMPLETE" && <> <a href="/profile">Open your profile</a></>}
                   {m.sender === "ASSISTANT" && m.citations?.length > 0 && (
@@ -153,7 +154,7 @@ function Assistant() {
                         {c.excerpts.map((x,i) => <blockquote key={i}>{c.location === "event" ? "Calendar" : (c.location || "page") + " " + x.page} · {x.text}</blockquote>)}
                       </details> : null)}
                       {m.citations.filter((c) => !c.pages.length).map((c) => (
-                        <a key={c.document_id} href={c.official_url}>[{(c.numbers || [c.number]).join(", ")}] {c.title}</a>
+                        <a key={c.document_id} href={c.official_url} target={c.location === "web" ? "_blank" : undefined} rel="noreferrer">[{(c.numbers || [c.number]).join(", ")}] {c.title}</a>
                       ))}
                       {m.citations.flatMap((c) => c.pages.map((page) => (
                         <a key={c.document_id + "-" + page} href={c.location && c.location !== "page" ? c.official_url : pageLink(c.official_url, page)} target="_blank" rel="noreferrer">

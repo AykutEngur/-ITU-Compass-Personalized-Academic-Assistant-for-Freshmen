@@ -1,6 +1,6 @@
 """Import a reviewed, pinned ITU PDF and manually curated public profiles."""
 import hashlib
-from scripts.official_web import import_regulations, import_calendar
+from scripts.official_web import import_regulations, import_calendar, import_more
 from scripts.official_academics import import_academics
 from scripts.import_faculty import import_faculty
 from pathlib import Path
@@ -76,6 +76,9 @@ def run(path=None):
                     publications=[dict(title=title, year=year)], official_url=link,
                     last_verified_at="2026-12-28"))
         import_faculty(db)
+        # Extra sources only widen the knowledge base: a page that cannot be read is reported, not fatal.
+        for title in import_more(db, admin):
+            print(f"WARNING: extra source not imported: {title}", file=sys.stderr)
     if failed:
         sys.exit("Official import incomplete: " + ", ".join(failed))
 

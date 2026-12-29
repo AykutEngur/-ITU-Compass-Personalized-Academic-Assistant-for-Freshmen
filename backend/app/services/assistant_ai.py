@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import re
+from datetime import date
 
 import httpx
 from sqlalchemy import select
@@ -21,11 +22,13 @@ UNDERSTAND_PROMPT = (
     "You prepare searches for an assistant of Istanbul Technical University. Its documents are Turkish: "
     "undergraduate regulations, the academic calendar and internship rules. It also knows the student's own "
     "courses and a faculty directory. Read the conversation and the last question, which may be informal, "
-    "misspelled, in any language or a follow-up. Reply with JSON only: "
+    "misspelled, in any language or a follow-up. 'The school' means this university: for example 'okul ne zaman "
+    "kapanıyor' asks when this semester's classes and final exams end. Reply with JSON only: "
     '{"search": "<the question rewritten as one clear, complete Turkish question using official terms>", '
     '"record": <true if it concerns the student\'s own courses, credits, prerequisites, graduation or what to take>, '
     '"faculty": <true if it asks for an instructor, supervisor or research group>, '
-    '"smalltalk": <true if it is only a greeting, thanks or a question about what you can do>}'
+    '"smalltalk": <true if it is only a greeting, thanks or a question about what you can do>, '
+    '"itu": <false only if it clearly has nothing to do with this university or student life there; if unsure true>}'
 )
 TOPIC_PROMPT = (
     "A student describes a research interest. Reply with at most 8 short research keywords, in both English "
@@ -68,9 +71,10 @@ def understand(question, history):
         "record": bool(re.search(RECORD, lowered)),
         "faculty": bool(re.search(FACULTY, lowered)),
         "smalltalk": bool(re.search(SMALLTALK, lowered)),
+        "off_topic": False,
     }
     talk = "\n".join(f"{m['sender']}: {m['content'][:300]}" for m in history[-4:])
-    answer = _complete(UNDERSTAND_PROMPT, f"Conversation:\n{talk}\n\nQuestion: {question}")
+    answer = _complete(UNDERSTAND_PROMPT, f"Today: {date.today().isoformat()}\nConversation:\n{talk}\n\nQuestion: {question}")
     if answer:
         try:
             data = json.loads(answer[answer.index("{"):answer.rindex("}") + 1])
@@ -79,6 +83,7 @@ def understand(question, history):
                 plan["search"] = search
             for key in ("record", "faculty", "smalltalk"):
                 plan[key] = plan[key] or data.get(key) is True
+            plan["off_topic"] = data.get("itu") is False and not any(plan[k] for k in ("record", "faculty", "smalltalk"))
         except (ValueError, TypeError, AttributeError):
             pass
     return plan

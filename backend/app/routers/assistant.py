@@ -12,6 +12,7 @@ from app.services.context import build_context, profile_summary
 from app.services.retrieval import search
 from app.services.assistant_ai import understand, record_passage, faculty_passage
 from app.services.embeddings import EmbeddingError
+from app.services.web_search import web_enabled, web_answer
 from app.services.llm import llm_enabled, ask_llm, extractive_answer, cited_numbers, LlmUnavailable
 
 router = APIRouter(prefix="/api/assistant", tags=["assistant"])
@@ -64,6 +65,29 @@ def citations_for(passages, only=None):
 HELLO = ("Merhaba! Ben ITU Compass asistanıyım. Yönetmelik, akademik takvim ve staj kurallarını resmi "
          "kaynaklarıyla cevaplar; kalan derslerini, alabileceğin dersleri ve ilgi alanına uyan hocaları söylerim. "
          "İstediğin gibi, Türkçe veya İngilizce sorabilirsin.")
+
+
+OFF_TOPIC = ("Ben yalnızca İTÜ ve İTÜ'deki öğrencilik konularında yardımcı olabiliyorum. "
+             "Dersler, takvim, yönetmelikler, staj veya hocalar hakkında sorabilirsin.")
+
+
+def fit(passages, limit=15000):
+    """Keeps the prompt under the request budget: long articles push out the lowest ranked passages."""
+    kept, total = [], 0
+    for passage in passages:
+        total += len(passage["chunk"].content)
+        if kept and total > limit:
+            break
+        kept.append(passage)
+    return kept
+
+
+def not_found(db, conversation, query):
+    """Nothing in our own sources answers it: look on ITU's web sites, otherwise say so."""
+    found = web_answer(query) if web_enabled() else None
+    if found:
+        return add_message(db, conversation, "ASSISTANT", found[0], "WEB", found[1])
+    return add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")
 
 
 def grounded(answer, count):
@@ -133,6 +157,10 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
         reply = add_message(db, conversation, "ASSISTANT", HELLO, "INFO")
         db.commit()
         return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
+    if plan.get("off_topic"):
+        reply = add_message(db, conversation, "ASSISTANT", OFF_TOPIC, "INFO")
+        db.commit()
+        return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
     try:
         passages = search(db, question, profile.department_id, profile.entry_year)
         if plan.get("search"):
@@ -146,10 +174,11 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
         own.append(record_passage(db, user))
     if plan.get("faculty"):
         own.append(faculty_passage(db, f"{question} {plan.get('search') or ''}"))
-    passages = passages + [p for p in own if p]
+    own = [p for p in own if p]
+    passages = fit(passages, 15000 - sum(len(p["chunk"].content) for p in own)) + own
 
     if not passages:
-        reply = add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")
+        reply = not_found(db, conversation, plan.get("search") or question)
         db.commit()
         return {"conversation_id": conversation.conversation_id, "reply": message_out(reply), "notice": DISCLAIMER}
 
@@ -164,7 +193,7 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
                 invalid = not (answer.endswith(suffix) and answer[:-len(suffix)] in passages[used[0]-1]["chunk"].content)
             if answer.strip().upper().startswith("INSUFFICIENT") or not used or invalid:
                 # An answer without a valid passage number is not treated as supported (FR-08, FR-09).
-                reply = add_message(db, conversation, "ASSISTANT", INSUFFICIENT, "INSUFFICIENT")
+                reply = not_found(db, conversation, plan.get("search") or question)
             else:
                 reply = add_message(db, conversation, "ASSISTANT", answer, "SUPPORTED", citations_for(passages, set(used)))
         except LlmUnavailable:

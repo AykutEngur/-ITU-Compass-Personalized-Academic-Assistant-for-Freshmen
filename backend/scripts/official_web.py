@@ -45,6 +45,60 @@ def articles(source, count):
     return result
 
 
+# Undergraduate regulations and senate principles listed on the Student Affairs legislation page
+# (BASE + "mevzuat.php"). Unlike REGULATIONS these are not pinned to an article count.
+DIRECTIVES = [
+    ("yaz-ogretimi-yonetmelik", "Yaz Öğretimi Yönetmeliği"),
+    ("ingilizce-hazirlik-yonetmeligi", "Lisans İngilizce Hazırlık Programı Yönetmeliği"),
+    ("yatay-cap-yandal-yonerge", "Yatay Geçiş, Çift Anadal (ÇAP) ve Yandal Yönergesi"),
+    ("ders-basari-olcme-ve-degerlendirme-senato-esaslari", "Ders Başarı Ölçme ve Değerlendirme Esasları"),
+    ("sinav-uygulama-yonerge", "Sınav Uygulama Yönergesi"),
+    ("mazeret-sinav-esaslar", "Mazeretlerin Kabulü ve Mazeret Sınavı Esasları"),
+    ("azami-sure-sinav-hakki-esaslari", "İki Ek Yarıyıl Sonu Sınav Hakkı Esasları"),
+    ("lisans-mezun-olamayan-esaslar", "Azami Süreyi Dolduran Son Sınıf Öğrencileri Esasları"),
+    ("lisans-mezun-derece-esaslar", "Lisans Derece Belirleme Esasları"),
+    ("muafiyet-intibak-yonerge", "Muafiyet ve İntibak İşlemleri Yönergesi"),
+    ("erasmus-degisim-program-esaslar", "Lisans Erasmus Değişim Programı Esasları"),
+    ("ogrenci-danisman-esaslar", "Öğrenci Danışmanlığı Esasları"),
+    ("ozel-ogrenci-yonerge", "Özel Öğrenci Yönergesi"),
+    ("diploma-yonerge", "Diploma ve Belgelerin Düzenlenmesi Yönergesi"),
+    ("mezuniyet-staj-kosullar", "Stajını Takvimden Sonra Tamamlayanların Mezuniyeti"),
+    ("bitirme-esaslar", "Tasarım Projesi Alınması, Teslimi ve Sınav Esasları"),
+    ("akademik-onur-sozu-esaslar", "Akademik Onur Sözü Esasları"),
+    ("uzaktan-egitim-uygulama-esaslar", "Uzaktan Eğitim Uygulama Esasları"),
+    ("ders-plani-disi-faaliyet-kaydi-uygulama-esaslari", "Ders Planı Dışı Faaliyet (Mikrokredi) Esasları"),
+]
+
+
+def loose_articles(source):
+    """Split on MADDE 1, 2, 3...; a number out of sequence is a reference and stays in the current article."""
+    parts = re.split(r"\b(MADDE\s*\d+)\b", plain_text(source))
+    result = []
+    for heading, body in zip(parts[1::2], parts[2::2]):
+        number = int(re.search(r"\d+", heading).group())
+        if number == len(result) + 1:
+            result.append([number, f"MADDE {number} {body.strip()}"])
+        elif result:
+            result[-1][1] += f" {heading} {body.strip()}"
+    if len(result) < 2:
+        raise ValueError("No numbered articles found. Review the page before indexing.")
+    result[-1][1] = result[-1][1].split(" Akademik Takvim Lisans Akademik Takvimi")[0].strip()
+    return result
+
+
+def import_more(db, admin):
+    """Returns the titles that could not be imported; the others are indexed."""
+    failed = []
+    for slug, title in DIRECTIVES:
+        url = BASE + slug + ".php"
+        try:
+            publish(db, admin, title, url, date.today().isoformat(), "DIRECTIVE", loose_articles(fetch(url)))
+        except Exception as exc:
+            db.rollback()
+            failed.append(f"{title} ({type(exc).__name__})")
+    return failed
+
+
 def publish(db, admin, title, url, issued, kind, sections, joint=False):
     encoded = json.dumps(sections, ensure_ascii=False).encode()
     digest = hashlib.sha256(encoded).hexdigest()
