@@ -38,10 +38,12 @@ TOPIC_PROMPT = (
 RECORD = (r"mezuniyetime|mezun olma(ma|m için)|kaç kredim|kalan (ders|kredi)|derslerim|hangi dersleri (alabilirim|almalıyım)|"
           r"[a-z]{3} ?\d{3}e?\b.*(alabilir|can i take)|can i take [a-z]{3} ?\d{3}|my (credits|courses|graduation)|what should i take|do i (still )?need to graduate")
 FACULTY = r"hoca|danışman|öğretim üyesi|supervisor|advisor|professor|araştırma grubu"
-SMALLTALK = r"^\W*(merhaba|selam|hey|hi|hello|teşekkürler|sağ ?ol|thanks|thank you|neler yapabilirsin|ne yapabilirsin|what can you do|help|yardım)\W*$"
+SMALLTALK = (r"^\W*(merhaba|merhabalar|selam|selamlar|slm|mrb|hey|hi|hello|naber|nbr|nasılsın|nasilsin|günaydın|gunaydin|"
+             r"iyi akşamlar|iyi aksamlar|teşekkürler|tesekkurler|teşekkür ederim|tesekkur ederim|sağ ?ol|sag ?ol|eyvallah|"
+             r"thanks|thank you|neler yapabilirsin|ne yapabilirsin|ne işe yarıyorsun|what can you do|help|yardım|yardim)\W*$")
 
 
-def _complete(system, user, timeout=4, max_tokens=200):
+def _complete(system, user, timeout=8, max_tokens=200):
     """One short model call. Returns None when no model is configured or it fails: callers then go on without it."""
     if not ai_config.LLM_API_URL:
         return None
