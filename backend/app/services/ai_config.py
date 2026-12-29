@@ -26,4 +26,8 @@ def request_options(max_tokens):
     """GPT-6 models reject max_tokens, and accept temperature 0 only with reasoning switched off."""
     if LLM_MODEL.startswith("gpt-6"):
         return {"max_completion_tokens": max_tokens, "temperature": 0, "reasoning_effort": "none"}
+    if LLM_MODEL.startswith("openai/gpt-oss"):
+        # gpt-oss (for example on Groq) always reasons first and its reasoning counts against the token limit:
+        # without room for it a short call returns an empty answer.
+        return {"max_tokens": max_tokens + 1000, "temperature": 0, "reasoning_effort": "low"}
     return {"max_tokens": max_tokens, "temperature": 0}
