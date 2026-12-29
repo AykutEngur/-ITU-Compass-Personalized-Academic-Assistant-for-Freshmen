@@ -185,6 +185,8 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
     if llm_enabled():
         try:
             answer = ask_llm(question, passages, history, profile_summary(profile))
+            # The page shows plain text, so Markdown emphasis would appear as literal asterisks.
+            answer = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: m.group(1) or m.group(2), answer)
             used = cited_numbers(answer, len(passages))
             invalid = not grounded(answer, len(passages))
             if os.getenv("LLM_STRUCTURED") == "1" and len(used) == 1:
