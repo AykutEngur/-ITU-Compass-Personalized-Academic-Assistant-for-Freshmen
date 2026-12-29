@@ -71,7 +71,12 @@ OFF_TOPIC = ("Ben yalnızca İTÜ ve İTÜ'deki öğrencilik konularında yardı
              "Dersler, takvim, yönetmelikler, staj veya hocalar hakkında sorabilirsin.")
 
 
-def fit(passages, limit=15000):
+# Characters of passages sent with one question. The free Groq plan allows 8,000 tokens per minute, and the
+# system prompt plus a 6,000-character context keeps one question at about 5,000 tokens.
+PASSAGE_CHARS = int(os.getenv("PASSAGE_CHARS") or "6000")
+
+
+def fit(passages, limit=PASSAGE_CHARS):
     """Keeps the prompt under the request budget: long articles push out the lowest ranked passages."""
     kept, total = [], 0
     for passage in passages:
@@ -175,7 +180,7 @@ def ask(data: Question, user: User = Depends(require_student), db: Session = Dep
     if plan.get("faculty"):
         own.append(faculty_passage(db, f"{question} {plan.get('search') or ''}"))
     own = [p for p in own if p]
-    passages = fit(passages, 15000 - sum(len(p["chunk"].content) for p in own)) + own
+    passages = fit(passages, PASSAGE_CHARS - sum(len(p["chunk"].content) for p in own)) + own
 
     if not passages:
         reply = not_found(db, conversation, plan.get("search") or question)
