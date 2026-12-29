@@ -61,6 +61,14 @@ TURKISH_DATE = r"ne zaman|hangi tarih|takvim|kaçında|hangi gün"
 DATE_WORDS = ("zaman", "tarih", "takvim", "kaçınd")
 
 
+FOLD = str.maketrans("çğıöşüâîû", "cgiosuaiu")
+
+
+def fold(text):
+    """Lower case without Turkish letters, so "sartlari" matches "şartları" and "kac" matches "kaç"."""
+    return text.replace("İ", "i").replace("I", "ı").lower().replace("\u0307", "").translate(FOLD)
+
+
 def translate_query(normalized):
     """Turkish search text for an English question; other questions are returned unchanged."""
     if not re.search(r"\b(when|what|which|how|is|are|do|does|can|the)\b", normalized):
@@ -102,18 +110,23 @@ def search(db, question, department_id, entry_year, top_k=None, threshold=None):
     scored = []
     # Exact terms prevent unrelated questions matching a hashed vector by collision.
     lexical = not ai_config.EMBEDDING_API_URL and os.getenv("COMPASS_FIXTURES") != "1"
-    ignored = {"nasıl", "nedir", "için", "neden", "ne", "hangi", "kaç", "bir", "en", "ve", "mi", "mı", "mu", "mü", "var", "ile", "bu", "hakkın", "ne", "yazıyo"}
+    # Words are compared without Turkish letters (ş=s, ı=i, ...), because students often type without them.
+    ignored = {fold(w) for w in ("nasıl", "nedir", "için", "neden", "ne", "hangi", "kaç", "bir", "en", "ve", "mi", "mı",
+                                 "mu", "mü", "var", "ile", "bu", "hakkın", "yazıyo", "tane", "lazım", "gerek", "ben", "da",
+                                 "de", "vs", "şey")}
     def stem(w):
         if w.startswith("kayd"):
-            return "kayıt"
+            return "kayit"
         if w.startswith("final"):
-            return "sınav"
-        for prefix in ("mezun", "kredi", "başla", "kayıt", "sınav", "dönem", "yarıy", "koşul", "öğren"):
+            return "sinav"
+        if w.startswith("basl") and not w.startswith("baslik"):
+            return "basla"  # başlamak, başlayacağım, informal "baslicam"
+        for prefix in ("mezun", "kredi", "basla", "kayit", "sinav", "donem", "yariy", "kosul", "ogren", "staj", "sart"):
             if w.startswith(prefix):
                 return prefix
         return w
     def features(text):
-        words = [stem(w) for w in tokens(text.replace("İ", "i")) if "_" not in w and w not in ignored]
+        words = [stem(w) for w in tokens(fold(text)) if "_" not in w and w not in ignored]
         return set(words), set(zip(words, words[1:]))
     text = translate_query(normalized) if lexical else normalized
     if text != normalized:
@@ -121,7 +134,7 @@ def search(db, question, department_id, entry_year, top_k=None, threshold=None):
     words, pairs = features(text)
     phrase = " ".join(w for w in re.findall(r"\w+", text) if w[:6] not in ignored)
     if calendar_query:
-        words = {w for w in words if not w.startswith(DATE_WORDS)}
+        words = {w for w in words if not w.startswith(tuple(fold(d) for d in DATE_WORDS))}
     for chunk in chunks:
         doc = docs[chunk.document_id]
         calendar = doc.document_type == "CALENDAR" and doc.storage_path.endswith(".sections.json")
@@ -149,7 +162,7 @@ def search(db, question, department_id, entry_year, top_k=None, threshold=None):
             if calendar:
                 if not calendar_query:
                     continue
-                if "bahar" in words and "güz" in terms or "güz" in words and "bahar" in terms:
+                if "bahar" in words and "guz" in terms or "guz" in words and "bahar" in terms:
                     continue
             if "UOLP" in doc.title:
                 terms.add("uolp")
@@ -165,14 +178,14 @@ def search(db, question, department_id, entry_year, top_k=None, threshold=None):
                 score = 1.0
             # Heading matches distinguish rule scope from generic references to the document name.
             heading = re.split(r"Madde \d+-", chunk.content, maxsplit=1)[0][-90:]
-            headings = set(w[:4] for w in tokens(heading) if len(w) >= 4 and "_" not in w)
+            headings = set(w[:4] for w in tokens(fold(heading)) if len(w) >= 4 and "_" not in w)
             if len({w[:4] for w in words if len(w) >= 4} & headings) >= 2:
                 score = min(1.0, score + 0.12)
             if calendar:
                 score += 0.55
-                if "başla" in words and "başla" in terms:
+                if "basla" in words and "basla" in terms:
                     score += 0.25
-                if "sınav" in words and "sonu sınavları" in chunk.content.lower() and "ilan" not in normalized:
+                if "sinav" in words and "sonu sınavları" in chunk.content.lower() and "ilan" not in normalized:
                     score += 0.2
                 # Between otherwise equal entries, the one that has not passed yet is the useful one.
                 last = latest_date(chunk.content)
