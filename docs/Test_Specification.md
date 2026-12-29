@@ -1,6 +1,6 @@
 # ITU Compass · Test Specification
 
-ISE304 Software Engineering · ITU Compass Group · 28 December 2026 · v1.0
+ISE304 Software Engineering · ITU Compass Group · 29 December 2026 · v1.0
 
 Change log · Initial local execution against the working tree based on b25de85. The project roster is in [README](../README.md).
 
@@ -43,7 +43,7 @@ The [56 executable cases](../backend/tests/blackbox/test_blackbox.py) give each 
 
 | Test | Result | Scope |
 |---|---|---|
-| Backend | [196 passed, 94% statement coverage](evidence/coverage.txt) | Python 3.12, SQLite. Six dependency warnings. |
+| Backend | [196 passed, 94% statement coverage](evidence/coverage.txt); 199 passed in CI run #19 after three flow tests were added (`tests/test_flows.py`) | Python 3.12, SQLite. Six dependency warnings. |
 | Frontend | 6 passed, production build succeeded | Node 22, Next.js 15.5.31 |
 | Browser | [12 student flows and 1 axe audit passed](evidence/release-browser.txt) | Chromium, Firefox and WebKit at 375, 768 and 1440 px. Chromium checked nine routes and all four admin tabs with axe. Each engine opened both US sequences at 375 px and verified zero initial credits. Other engines skipped the duplicate axe job. The two duplicate axe jobs are excluded from the pass count. |
 | Database | Passed | Local PostgreSQL, migrations applied twice, official import and health check. Connection loss simulated in pytest. |
@@ -51,7 +51,9 @@ The [56 executable cases](../backend/tests/blackbox/test_blackbox.py) give each 
 | Matching | 5/5 expected first results, unrelated input empty | [Topic definitions](../backend/scripts/evaluate_faculty.py), four real profiles. Human relevance review pending. |
 | Local load | [700 successful reads, p95 56.4 ms](evidence/load.json) | SQLite, 10 separate accounts. Hosted test pending. |
 | Local chat | [20 local model requests, p90 0.798 s](evidence/local-llm.json) | Ollama Llama 3.1 8B selected verbatim evidence. All 15 expected pages and 5 refusals matched. This does not measure semantic correctness or hosted latency. |
+| Cloud checks (LIVE-01, LIVE-02) | Security and CORS passed; routine reads 72–232 ms; 10 parallel sessions p95 2033 ms | Render free plan, Frankfurt, 28 Dec 2026. 401 without or with a forged token, 403 for a student on admin routes, CORS only for the web origin. The parallel run slightly missed the 2 s target on 0.1 CPU. |
+| Hosted chat (LIVE-03) | 20 requests, 0 errors, p90 1.84 s; 13/15 expected pages, 5/5 refusals | Groq `openai/gpt-oss-120b`, 29 Dec 2026, demo student on the live site. One question was answered as insufficient (allowed) and one cited page 3 instead of page 4; this answer goes to the human review. |
 
 ### Acceptance still open
 
-NFR-03 requires review of hosted logs. NFR-04–06 and NFR-08,10 require hosted measurements or human assessment. NFR-11–12 still require a branded Safari check and complete keyboard walkthrough. NFR-13–15 need a protected main branch, successful cloud release and independent setup. Recheck all official records periodically for NFR-16 and measure actual provider spending for NFR-17. Student evaluation is pending. The [50-session local stress test](evidence/stress.json) used one shared demo identity and completed 3,500 reads with zero errors and p95 293.3 ms.
+NFR-03 requires review of hosted logs. NFR-05 is met on the live site (LIVE-03). NFR-04 needs a load test with ten accounts on the cloud, and NFR-06, NFR-08 and NFR-10 need human assessment. NFR-11–12 still require a branded Safari check and complete keyboard walkthrough. The cloud release works and Render deploys every commit to main (NFR-14). NFR-13 still needs a protected main branch and NFR-15 an independent setup. Recheck all official records periodically for NFR-16 and measure actual provider spending for NFR-17. Student evaluation is pending. The [50-session local stress test](evidence/stress.json) used one shared demo identity and completed 3,500 reads with zero errors and p95 293.3 ms.
